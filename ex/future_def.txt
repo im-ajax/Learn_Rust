@@ -1,0 +1,10 @@
+pub trait Future {
+    type Output;
+    // executor বারবার ডাকে: "কাজ এগোও"
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output>;
+}
+
+pub enum Poll<T> {
+    Ready(T),   // শেষ! এই নাও মান
+    Pending,    // এখনো না — প্রস্তুত হলে cx-এর waker দিয়ে ডাকব
+}

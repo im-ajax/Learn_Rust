@@ -1,0 +1,15 @@
+cargo new todo
+cd todo
+cargo add clap --features derive
+cargo add serde --features derive
+cargo add serde_json anyhow thiserror
+
+# চালানো (-- এর পরের অংশ আমাদের প্রোগ্রামের আর্গুমেন্ট):
+cargo run -- add "রাস্ট শিখব" --priority high
+cargo run -- list
+cargo run -- done 1
+cargo run -- --help
+
+# শেষে আসল প্রোগ্রাম হিসেবে ইনস্টল:
+cargo install --path .
+todo list

@@ -1,0 +1,17 @@
+cargo fmt                      # কোড সুন্দর করে সাজাও (rustfmt)
+cargo clippy                   # ৭০০+ lint: ভুল, ধীর, অপ্রচলিত কোড ধরে
+cargo clippy --fix             # অনেক সাজেশন নিজে থেকে বসিয়ে দাও
+cargo doc --open               # নিজের আর সব ডিপেন্ডেন্সির ডকুমেন্টেশন
+cargo test                     # unit + integration + doc test
+cargo bench                    # বেঞ্চমার্ক (criterion)
+cargo build --release --timings  # কম্পাইলে কোথায় সময় যায় (HTML রিপোর্ট)
+cargo tree                     # ডিপেন্ডেন্সি গাছ
+cargo update                   # Cargo.lock হালনাগাদ
+cargo install cargo-audit && cargo audit       # জানা নিরাপত্তা-ত্রুটি খোঁজা
+cargo install flamegraph && cargo flamegraph   # কোথায় CPU সময় যায়
+cargo install cargo-expand && cargo expand     # ম্যাক্রো expand করে দেখা
+cargo +nightly miri test       # unsafe কোডে UB খোঁজা
+
+# Cargo.toml-এ ন্যূনতম রাস্ট ভার্সন (MSRV):
+# [package]
+# rust-version = "1.85"

@@ -1,0 +1,6 @@
+enum Result<T, E> {
+    Ok(T),    // সফল, মান T
+    Err(E),   // ব্যর্থ, কারণ E
+}
+// যেমন: "42".parse::<i32>() দেয় Result<i32, ParseIntError>
+//      File::open("a.txt") দেয় Result<File, io::Error>

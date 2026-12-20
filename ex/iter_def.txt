@@ -1,0 +1,10 @@
+pub trait Iterator {
+    type Item;                                  // কী দেবে
+    fn next(&mut self) -> Option<Self::Item>;   // পরেরটা দাও, শেষ হলে None
+
+    // বাকি ৭০+ মেথডের default implementation আছে:
+    // fn map<B, F>(self, f: F) -> Map<Self, F> where F: FnMut(Self::Item) -> B { … }
+    // fn filter<P>(self, p: P) -> Filter<Self, P> { … }
+    // fn sum<S>(self) -> S { … }
+    // …
+}

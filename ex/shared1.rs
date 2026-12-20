@@ -1,0 +1,71 @@
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex, RwLock};
+use std::thread;
+
+fn main() {
+    // ১. Arc<Mutex<T>>
+    let counter = Arc::new(Mutex::new(0));
+    let mut hs = vec![];
+    for _ in 0..10 {
+        let c = Arc::clone(&counter);
+        hs.push(thread::spawn(move || {
+            for _ in 0..1000 {
+                let mut n = c.lock().unwrap(); // 🔒
+                *n += 1;
+            } // guard ড্রপ → 🔓
+        }));
+    }
+    for h in hs {
+        h.join().unwrap();
+    }
+    println!("Mutex কাউন্টার: {}", *counter.lock().unwrap());
+
+    // ২. Atomic: lock ছাড়া
+    let hits = Arc::new(AtomicUsize::new(0));
+    let hs: Vec<_> = (0..10)
+        .map(|_| {
+            let h = Arc::clone(&hits);
+            thread::spawn(move || {
+                for _ in 0..1000 {
+                    h.fetch_add(1, Ordering::Relaxed);
+                }
+            })
+        })
+        .collect();
+    for h in hs {
+        h.join().unwrap();
+    }
+    println!("Atomic কাউন্টার: {}", hits.load(Ordering::Relaxed));
+
+    // ৩. RwLock: অনেক পাঠক একসাথে
+    let config = Arc::new(RwLock::new(String::from("v1")));
+    let readers: Vec<_> = (0..3)
+        .map(|i| {
+            let c = Arc::clone(&config);
+            thread::spawn(move || {
+                let r = c.read().unwrap(); // একাধিক read একসাথে চলে
+                format!("পাঠক {} দেখল {}", i, *r)
+            })
+        })
+        .collect();
+    for r in readers {
+        println!("{}", r.join().unwrap());
+    }
+    {
+        let mut w = config.write().unwrap(); // লেখক একা
+        w.push_str(" → v2");
+    }
+    println!("নতুন কনফিগ: {}", config.read().unwrap());
+
+    // ৪. Mutex-এ জটিল ডেটা
+    let log = Arc::new(Mutex::new(Vec::new()));
+    thread::scope(|s| {
+        for id in 0..3 {
+            let log = &log; // scope-এ ধারই যথেষ্ট
+            s.spawn(move || log.lock().unwrap().push(id * 10));
+        }
+    });
+    let mut v = log.lock().unwrap().clone();
+    v.sort();
+    println!("লগ: {:?}", v);
+}

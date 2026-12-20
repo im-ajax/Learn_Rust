@@ -1,0 +1,5 @@
+enum Option<T> {
+    None,      // কিছু নেই
+    Some(T),   // কিছু আছে, তার মান T
+}
+// এত দরকারি যে Option, Some, None লিখতে কিছু import করতে হয় না।

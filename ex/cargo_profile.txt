@@ -1,0 +1,20 @@
+[profile.release]
+opt-level = 3          # সর্বোচ্চ অপ্টিমাইজেশন (ডিফল্ট)
+lto = "fat"            # পুরো প্রোগ্রাম জুড়ে link-time optimization
+codegen-units = 1      # কম টুকরো = ভালো অপ্টিমাইজেশন, ধীর কম্পাইল
+panic = "abort"        # unwinding নেই: ছোট ও দ্রুত (কিন্তু catch_unwind চলবে না)
+strip = true           # ডিবাগ সিম্বল বাদ: ছোট বাইনারি
+
+[profile.dev]
+opt-level = 1          # ডেভেলপমেন্টেও একটু দ্রুত (গেম, সিমুলেশনে কাজে লাগে)
+
+[profile.dev.package."*"]
+opt-level = 3          # ডিপেন্ডেন্সিগুলো সবসময় অপ্টিমাইজড — নিজের কোড দ্রুত কম্পাইল হয়
+
+# বেঞ্চমার্ক (criterion):
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "my_bench"
+harness = false

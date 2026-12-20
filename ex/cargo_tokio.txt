@@ -1,0 +1,5 @@
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+
+# অথবা টার্মিনালে:
+#   cargo add tokio --features full

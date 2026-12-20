@@ -1,0 +1,79 @@
+use std::fmt;
+
+// ১. Newtype: বাইরের টাইপে বাইরের trait (orphan rule পার)
+struct Wrapper(Vec<String>);
+impl fmt::Display for Wrapper {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "[{}]", self.0.join(", "))
+    }
+}
+
+// ২. Newtype: টাইপ-নিরাপত্তা — UserId আর OrderId মিশবে না
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct UserId(u64);
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct OrderId(u64);
+
+fn find_user(id: UserId) -> String {
+    format!("ব্যবহারকারী #{}", id.0)
+}
+
+// ৩. Extension trait: std-এর টাইপে নতুন মেথড
+trait WordCount {
+    fn word_count(&self) -> usize;
+    fn is_shouting(&self) -> bool;
+}
+impl WordCount for str {
+    fn word_count(&self) -> usize {
+        self.split_whitespace().count()
+    }
+    fn is_shouting(&self) -> bool {
+        self.chars().any(|c| c.is_alphabetic()) && self.to_uppercase() == self
+    }
+}
+
+// ৪. Sealed trait: বাইরের crate impl করতে পারবে না
+mod shapes {
+    mod private {
+        pub trait Sealed {}
+    }
+    pub trait Shape: private::Sealed {
+        fn sides(&self) -> u32;
+    }
+    pub struct Tri;
+    pub struct Sq;
+    impl private::Sealed for Tri {}
+    impl private::Sealed for Sq {}
+    impl Shape for Tri { fn sides(&self) -> u32 { 3 } }
+    impl Shape for Sq { fn sides(&self) -> u32 { 4 } }
+}
+use shapes::Shape;
+
+// ৫. Associated const
+trait Animal {
+    const LEGS: u32;
+    fn name(&self) -> &'static str;
+}
+struct Bird;
+struct Cat;
+impl Animal for Bird { const LEGS: u32 = 2; fn name(&self) -> &'static str { "পাখি" } }
+impl Animal for Cat { const LEGS: u32 = 4; fn name(&self) -> &'static str { "বিড়াল" } }
+
+fn legs<A: Animal>(a: &A) -> String {
+    format!("{}-এর পা {}টি", a.name(), A::LEGS)
+}
+
+fn main() {
+    println!("{}", Wrapper(vec![String::from("আম"), String::from("জাম")]));
+
+    let u = UserId(7);
+    let _o = OrderId(7);
+    println!("{}", find_user(u));
+    // find_user(_o); // এরর: expected `UserId`, found `OrderId` — একই সংখ্যা, ভিন্ন অর্থ!
+
+    println!("{} শব্দ, চিৎকার? {} {}", "আমি রাস্ট শিখি".word_count(), "HELLO RUST".is_shouting(), "Hello".is_shouting());
+
+    println!("ত্রিভুজ {}, বর্গ {}", shapes::Tri.sides(), shapes::Sq.sides());
+
+    println!("{} | {}", legs(&Bird), legs(&Cat));
+}

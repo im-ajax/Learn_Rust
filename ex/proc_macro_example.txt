@@ -1,0 +1,32 @@
+# my_derive/Cargo.toml
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"
+
+// my_derive/src/lib.rs
+use proc_macro::TokenStream;
+use quote::quote;
+use syn::{parse_macro_input, DeriveInput};
+
+#[proc_macro_derive(Hello)]
+pub fn derive_hello(input: TokenStream) -> TokenStream {
+    let ast = parse_macro_input!(input as DeriveInput); // টোকেন → সিনট্যাক্স ট্রি
+    let name = &ast.ident;                              // struct-এর নাম
+    quote! {                                            // নতুন কোড বানাও
+        impl #name {
+            pub fn hello() {
+                println!("হ্যালো, আমি {}!", stringify!(#name));
+            }
+        }
+    }
+    .into()
+}
+
+// ব্যবহার (অন্য crate-এ):
+// #[derive(my_derive::Hello)]
+// struct Robot;
+// Robot::hello();   // → হ্যালো, আমি Robot!

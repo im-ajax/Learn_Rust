@@ -1,0 +1,9 @@
+cargo run        # সার্ভার চালু: শুনছি http://127.0.0.1:3000
+
+# আরেকটি টার্মিনালে:
+curl http://127.0.0.1:3000/
+curl -X POST http://127.0.0.1:3000/todos \
+     -H 'content-type: application/json' \
+     -d '{"text": "দুধ কিনব"}'
+curl http://127.0.0.1:3000/todos
+curl -i http://127.0.0.1:3000/todos/99      # -i: status code দেখায় (404)

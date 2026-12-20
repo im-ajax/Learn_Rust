@@ -1,0 +1,41 @@
+use std::mem::{align_of, size_of};
+
+#[allow(dead_code)]
+struct Mixed {
+    a: u8,
+    b: u32,
+    c: u8,
+}
+
+#[allow(dead_code)]
+#[repr(C)]
+struct MixedC {
+    a: u8,
+    b: u32,
+    c: u8,
+}
+
+fn main() {
+    println!("--- মৌলিক টাইপ: আকার / alignment ---");
+    println!("u8   {} / {}", size_of::<u8>(), align_of::<u8>());
+    println!("u16  {} / {}", size_of::<u16>(), align_of::<u16>());
+    println!("u32  {} / {}", size_of::<u32>(), align_of::<u32>());
+    println!("u64  {} / {}", size_of::<u64>(), align_of::<u64>());
+    println!("u128 {} / {}", size_of::<u128>(), align_of::<u128>());
+    println!("usize {}, bool {}, char {}, f64 {}", size_of::<usize>(), size_of::<bool>(), size_of::<char>(), size_of::<f64>());
+
+    println!("--- যৌগিক ---");
+    println!("[u32; 5]       {}", size_of::<[u32; 5]>());
+    println!("(u8, u32)      {}", size_of::<(u8, u32)>());
+    println!("Mixed (Rust)   {}", size_of::<Mixed>());
+    println!("MixedC (C)     {}", size_of::<MixedC>());
+
+    println!("--- পয়েন্টার ও কালেকশন ---");
+    println!("&u8 {}, &[u8] {}, &str {}", size_of::<&u8>(), size_of::<&[u8]>(), size_of::<&str>());
+    println!("Box<u64> {}, String {}, Vec<u8> {}", size_of::<Box<u64>>(), size_of::<String>(), size_of::<Vec<u8>>());
+
+    // String-এর আকার সবসময় ২৪, ভেতরে যত লেখাই থাকুক
+    let short = String::from("ক");
+    let long = "ক".repeat(1000);
+    println!("String ২৪ বাইট: {} {} | Heap-এ: {} আর {} বাইট", size_of_val(&short), size_of_val(&long), short.len(), long.len());
+}

@@ -1,0 +1,15 @@
+[package]
+name = "my_app"          # প্রজেক্টের নাম
+version = "0.1.0"        # MAJOR.MINOR.PATCH
+edition = "2024"         # কোন রাস্ট edition-এর নিয়ম
+
+[dependencies]
+rand = "0.8"             # cargo add rand লিখলে নিজে থেকেই যোগ হয়
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+criterion = "0.5"        # শুধু বেঞ্চমার্কে লাগে
+
+[profile.release]
+opt-level = 3            # সর্বোচ্চ অপ্টিমাইজেশন (ডিফল্ট)
+lto = true               # পুরো প্রোগ্রাম জুড়ে অপ্টিমাইজেশন (বাইনারি ছোট ও দ্রুত)

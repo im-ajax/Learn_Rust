@@ -1,0 +1,9 @@
+const SECONDS_PER_HOUR: u32 = 60 * 60;   // কম্পাইল টাইমেই হিসাব হয়
+const SCHOOL_NAME: &str = "আলোর পাঠশালা";
+static GREETING: &str = "স্বাগতম";       // নির্দিষ্ট ঠিকানায় পুরো প্রোগ্রাম জুড়ে থাকে
+
+fn main() {
+    let hours = 3;
+    println!("{} ঘণ্টা = {} সেকেন্ড", hours, hours * SECONDS_PER_HOUR);
+    println!("{}, {}!", GREETING, SCHOOL_NAME);
+}

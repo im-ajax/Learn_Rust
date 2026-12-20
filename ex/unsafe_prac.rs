@@ -1,0 +1,29 @@
+use std::slice;
+
+fn swap_halves(v: &mut [i32]) {
+    let mid = v.len() / 2;
+    let (a, b) = v.split_at_mut(mid);
+    a.swap_with_slice(b);
+}
+
+/// # Safety
+/// `mid` অবশ্যই `v.len()`-এর চেয়ে বড় হবে না।
+unsafe fn my_split_at_mut(v: &mut [i32], mid: usize) -> (&mut [i32], &mut [i32]) {
+    let len = v.len();
+    let p = v.as_mut_ptr();
+    // SAFETY: কলার নিশ্চিত করে mid <= len; তাই [0, mid) আর [mid, len) দুটি আলাদা বৈধ অংশ।
+    unsafe { (slice::from_raw_parts_mut(p, mid), slice::from_raw_parts_mut(p.add(mid), len - mid)) }
+}
+
+fn main() {
+    let mut v = vec![1, 2, 3, 4, 5, 6];
+    swap_halves(&mut v);
+    println!("নিরাপদ: {:?}", v);
+
+    let mut w = vec![1, 2, 3, 4, 5, 6];
+    let mid = w.len() / 2;
+    // SAFETY: mid = len/2 <= len
+    let (a, b) = unsafe { my_split_at_mut(&mut w, mid) };
+    a.swap_with_slice(b);
+    println!("unsafe সংস্করণ: {:?}", w);
+}
