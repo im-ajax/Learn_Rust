@@ -11,10 +11,11 @@ let lvFilter = 0;
 /* ---------- code files + real outputs ---------- */
 const codeCache = new Map();
 let outputs = null;
-const outP = fetch('ex/out.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(o => outputs = o);
+const EXB = window.EXB || null;                          // bundle.js থাকলে fetch লাগে না (file:// সহ)
+const outP = (EXB ? Promise.resolve(EXB.out) : fetch('ex/out.json').then(r => r.ok ? r.json() : {})).catch(() => ({})).then(o => outputs = o);
 const EXDIR = LANG === 'en' ? 'ex_en/' : 'ex/';           // ইংরেজিতে কমেন্টও ইংরেজি
 window.getCode = function (f) {
-  if (!codeCache.has(f)) codeCache.set(f, fetch(EXDIR + f).then(r => { if (!r.ok) throw 0; return r.text(); }));
+  if (!codeCache.has(f)) codeCache.set(f, EXB && EXB.code[f] != null ? Promise.resolve(EXB.code[f]) : fetch(EXDIR + f).then(r => { if (!r.ok) throw 0; return r.text(); }));
   return codeCache.get(f);
 };
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)');

@@ -510,12 +510,19 @@ function unitize(code) {
 </script>
 
 <!-- labs first: chapters reuse HERO_SCENE -->
-<script src="labs.js"></script>
+<script>
+/* সংস্করণ নম্বর: আপডেটের পরে ব্রাউজার যেন পুরনো ফাইল ক্যাশ থেকে না চালায় */
+window.SITE_V = '20261221b';
+document.write('<script src="labs.js?v=' + SITE_V + '"><\/script>');
+</script>
 <!-- chapter content: ch/ (বাংলা) অথবা ch_en/ (English) -->
 <script>
-for (var i = 0; i < 10; i++) document.write('<script src="' + (LANG === 'en' ? 'ch_en/' : 'ch/') + 'c' + i + '.js"><\/script>');
+var D = LANG === 'en' ? 'en' : '';
+for (var i = 0; i < 10; i++) document.write('<script src="ch' + (D ? '_en' : '') + '/c' + i + '.js?v=' + SITE_V + '"><\/script>');
+/* সব উদাহরণ কোড + আউটপুট একটি স্ক্রিপ্টে: file:// থেকে খুললেও কাজ করে */
+document.write('<script src="ex' + (D ? '_en' : '') + '/bundle.js?v=' + SITE_V + '"><\/script>');
+document.write('<script src="pg.js?v=' + SITE_V + '"><\/script>');
+document.write('<script src="app.js?v=' + SITE_V + '"><\/script>');
 </script>
-<script src="pg.js"></script>
-<script src="app.js"></script>
 </body>
 </html>
