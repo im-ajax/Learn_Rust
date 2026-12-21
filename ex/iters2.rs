@@ -51,7 +51,7 @@ fn main() {
     let first10: Vec<u64> = fib().take(10).collect();
     println!("{:?}", first10);
     let even_sum: u64 = fib().take_while(|&x| x < 4_000_000).filter(|x| x % 2 == 0).sum();
-    println!("৪০ লাখের নিচের জোড় Fibonacci-র যোগফল: {}", even_sum);
+    println!("sum of even Fibonacci numbers below 4 million: {}", even_sum);
 
     for n in Countdown(3) {
         print!("{}… ", n);
@@ -68,9 +68,9 @@ fn main() {
     })
     .collect();
     let powers: Vec<u32> = std::iter::successors(Some(1u32), |&x| x.checked_mul(10)).collect();
-    println!("{:?} | {} টি ১০-এর ঘাত u32-এ ধরে", evens, powers.len());
+    println!("{:?} | {} powers of 10 fit in a u32", evens, powers.len());
 
-    let p = Playlist { songs: vec![String::from("আমার সোনার বাংলা"), String::from("একতারা")] };
+    let p = Playlist { songs: vec![String::from("My Golden Bengal"), String::from("Ektara")] };
     for s in &p {
         println!("♪ {}", s);
     }

@@ -54,9 +54,9 @@ impl<const W: usize, const H: usize> Grid<W, H> {
 
 fn main() {
     let p = Point::new(3.0, 4.0);
-    println!("x = {}, দূরত্ব = {}", p.x(), p.distance_from_origin());
+    println!("x = {}, distance = {}", p.x(), p.distance_from_origin());
     let q = Point::new(2, 9);
-    println!("যোগফল = {}", q.sum());
+    println!("sum = {}", q.sum());
     // q.distance_from_origin(); // এরর: এই method শুধু Point<f64>-এ আছে
 
     println!("{} {}", total([1, 2, 3]), total([10, 20, 30, 40, 50]));

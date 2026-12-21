@@ -1,0 +1,5 @@
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+
+# or in the terminal:
+#   cargo add tokio --features full

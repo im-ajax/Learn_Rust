@@ -29,12 +29,12 @@ fn main() {
     println!("Option<bool>       {}", size_of::<Option<bool>>());
     println!("Option<char>       {}", size_of::<Option<char>>());
     println!("Option<NonZeroU32> {}", size_of::<Option<NonZeroU32>>());
-    println!("Option<u32>        {}   ← niche নেই, ট্যাগ লাগে", size_of::<Option<u32>>());
+    println!("Option<u32>        {}   ← no niche, needs a tag", size_of::<Option<u32>>());
     println!("Option<String>     {}", size_of::<Option<String>>());
     println!("Option<Option<bool>> {}", size_of::<Option<Option<bool>>>());
 
     println!("--- enum ---");
-    println!("Shape {}  (ট্যাগ + সবচেয়ে বড় ভ্যারিয়েন্ট)", size_of::<Shape>());
+    println!("Shape {}  (tag + largest variant)", size_of::<Shape>());
     println!("Color {}", size_of::<Color>());
     println!("Result<u32, ()> {}", size_of::<Result<u32, ()>>());
 
@@ -44,7 +44,7 @@ fn main() {
     println!("--- ZST ---");
     println!("() {}, Marker {}, [u64; 0] {}", size_of::<()>(), size_of::<Marker>(), size_of::<[u64; 0]>());
     let v = vec![Marker, Marker, Marker];
-    println!("Vec<Marker> len {}, capacity {} (= usize::MAX: ZST-এর জন্য কখনো Heap লাগে না)", v.len(), v.capacity());
+    println!("Vec<Marker> len {}, capacity {} (= usize::MAX: a ZST never needs the heap)", v.len(), v.capacity());
 
     let n = NonZeroU32::new(5);
     let zero = NonZeroU32::new(0);

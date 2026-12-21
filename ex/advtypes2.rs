@@ -70,13 +70,13 @@ impl RequestBuilder<HasUrl> {
 }
 
 fn main() {
-    let post = Post::new().write("রাস্ট দারুণ!");
+    let post = Post::new().write("Rust is great!");
     // post.content(); // এরর: Post<Draft>-এ content নেই
     let review = post.submit();
-    let back = review.reject().write(" আরো লিখলাম।");
+    let back = review.reject().write(" Added more.");
     let published = back.submit().approve();
-    println!("প্রকাশিত: {}", published.content());
-    println!("Post-এর আকার = String-এর আকার: {}", std::mem::size_of::<Post<Draft>>());
+    println!("published: {}", published.content());
+    println!("size of Post = size of String: {}", std::mem::size_of::<Post<Draft>>());
 
     let req = RequestBuilder::new().timeout(5).url("https://example.com").build();
     // RequestBuilder::new().build(); // এরর: URL ছাড়া build নেই

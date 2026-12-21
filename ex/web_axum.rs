@@ -38,7 +38,7 @@ enum AppError {
 impl IntoResponse for AppError {
     fn into_response(self) -> Response {
         let (code, msg) = match self {
-            AppError::NotFound(id) => (StatusCode::NOT_FOUND, format!("#{} পাওয়া যায়নি", id)),
+            AppError::NotFound(id) => (StatusCode::NOT_FOUND, format!("#{} not found", id)),
             AppError::BadInput(m) => (StatusCode::BAD_REQUEST, m.to_string()),
         };
         (code, Json(serde_json::json!({ "error": msg }))).into_response()
@@ -51,7 +51,7 @@ async fn list(State(db): State<AppState>) -> Json<Vec<Todo>> {
 
 async fn create(State(db): State<AppState>, Json(input): Json<NewTodo>) -> Result<(StatusCode, Json<Todo>), AppError> {
     if input.text.trim().is_empty() {
-        return Err(AppError::BadInput("text খালি"));
+        return Err(AppError::BadInput("text is empty"));
     }
     let mut db = db.lock().unwrap(); // await-এর আগে ছেড়ে দেওয়া হয়, তাই std Mutex ঠিক আছে
     db.next += 1;
@@ -67,7 +67,7 @@ async fn get_one(State(db): State<AppState>, Path(id): Path<u32>) -> Result<Json
 pub fn app() -> Router {
     let state: AppState = Arc::new(Mutex::new(Db::default()));
     Router::new()
-        .route("/", get(|| async { "রাস্ট টুডু API চলছে 🦀" }))
+        .route("/", get(|| async { "Rust todo API is running 🦀" }))
         .route("/todos", get(list).post(create))
         .route("/todos/{id}", get(get_one))
         .with_state(state)
@@ -76,6 +76,6 @@ pub fn app() -> Router {
 #[tokio::main]
 async fn main() {
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await.unwrap();
-    println!("শুনছি http://127.0.0.1:3000");
+    println!("listening on http://127.0.0.1:3000");
     axum::serve(listener, app()).await.unwrap();
 }

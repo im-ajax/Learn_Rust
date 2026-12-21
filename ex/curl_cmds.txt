@@ -4,6 +4,6 @@ cargo run        # সার্ভার চালু: শুনছি http://12
 curl http://127.0.0.1:3000/
 curl -X POST http://127.0.0.1:3000/todos \
      -H 'content-type: application/json' \
-     -d '{"text": "দুধ কিনব"}'
+     -d '{"text": "buy milk"}'
 curl http://127.0.0.1:3000/todos
 curl -i http://127.0.0.1:3000/todos/99      # -i: status code দেখায় (404)

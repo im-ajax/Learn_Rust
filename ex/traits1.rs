@@ -4,7 +4,7 @@ trait Summary {
 
     // default method: চাইলে বদলাও, না চাইলে এটাই চলবে
     fn summarize(&self) -> String {
-        format!("({} এর আরো পড়ুন…)", self.summarize_author())
+        format!("(Read more from {}…)", self.summarize_author())
     }
 }
 
@@ -24,7 +24,7 @@ impl Summary for Article {
     }
     // summarize বদলালাম
     fn summarize(&self) -> String {
-        format!("{} — লিখেছেন {}", self.title, self.author)
+        format!("{} — written by {}", self.title, self.author)
     }
 }
 
@@ -37,11 +37,11 @@ impl Summary for Tweet {
 
 // trait bound — তিনভাবে লেখা, অর্থ একই
 fn notify(item: &impl Summary) {
-    println!("খবর! {}", item.summarize());
+    println!("News! {}", item.summarize());
 }
 
 fn notify2<T: Summary>(a: &T, b: &T) {
-    println!("দুটি: {} | {}", a.summarize(), b.summarize());
+    println!("two: {} | {}", a.summarize(), b.summarize());
 }
 
 fn describe<T>(item: &T) -> String
@@ -53,16 +53,16 @@ where
 
 // impl Trait ফেরত দেওয়া
 fn make_tweet() -> impl Summary {
-    Tweet { user: String::from("rustlang"), text: String::from("নতুন রিলিজ!") }
+    Tweet { user: String::from("rustlang"), text: String::from("new release!") }
 }
 
 fn main() {
-    let a = Article { title: String::from("রাস্ট ২০২৪"), author: String::from("মিতা") };
-    let t = Tweet { user: String::from("tonmoy"), text: String::from("হ্যালো") };
+    let a = Article { title: String::from("Rust 2024"), author: String::from("Mita") };
+    let t = Tweet { user: String::from("tonmoy"), text: String::from("hello") };
     notify(&a);
     notify(&t);
-    println!("টুইটের লেখা: {}", t.text);
-    let t2 = Tweet { user: String::from("mita"), text: String::from("শুভ সকাল") };
+    println!("tweet text: {}", t.text);
+    let t2 = Tweet { user: String::from("mita"), text: String::from("good morning") };
     notify2(&t, &t2);
     // notify2(&a, &t); // এরর: একই T হতে হবে — Article আর Tweet আলাদা
     notify(&make_tweet()); // ফেরত টাইপ লুকানো, কিন্তু Summary পারে

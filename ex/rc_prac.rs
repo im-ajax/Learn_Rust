@@ -22,22 +22,22 @@ fn show(u: &User) {
         .iter()
         .map(|w| match w.upgrade() {
             Some(f) => f.name.clone(),
-            None => String::from("(মুছে যাওয়া)"),
+            None => String::from("(deleted)"),
         })
         .collect();
-    println!("{}-এর বন্ধু: {}", u.name, names.join(", "));
+    println!("{}'s friends: {}", u.name, names.join(", "));
 }
 
 fn main() {
-    let rina = user("রিনা");
-    let joy = user("জয়");
+    let rina = user("Rina");
+    let joy = user("Joy");
     befriend(&rina, &joy);
     {
-        let mita = user("মিতা");
+        let mita = user("Mita");
         befriend(&rina, &mita);
         show(&rina);
     } // মিতা অ্যাকাউন্ট মুছল
     show(&rina);
     show(&joy);
-    println!("রিনা strong={} (সাইকেল নেই ✓)", Rc::strong_count(&rina));
+    println!("Rina strong={} (no cycle ✓)", Rc::strong_count(&rina));
 }

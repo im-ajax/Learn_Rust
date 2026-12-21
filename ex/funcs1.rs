@@ -1,5 +1,5 @@
 fn greet(name: &str) {
-    println!("শুভেচ্ছা, {}!", name);
+    println!("greetings, {}!", name);
 }
 
 fn add(a: i32, b: i32) -> i32 {
@@ -13,9 +13,9 @@ fn rectangle(width: f64, height: f64) -> (f64, f64) {
 }
 
 fn main() {
-    greet("নীলা");
+    greet("Nila");
     let sum = add(7, 8);
-    println!("৭ + ৮ = {}", sum);
+    println!("7 + 8 = {}", sum);
     let (a, p) = rectangle(3.0, 4.5);
-    println!("ক্ষেত্রফল {}, পরিসীমা {}", a, p);
+    println!("area {}, perimeter {}", a, p);
 }

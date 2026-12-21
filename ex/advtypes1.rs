@@ -6,16 +6,16 @@ type Thunk = Box<dyn Fn() -> String + Send + 'static>;
 type Res<T> = Result<T, String>;
 
 fn make() -> Thunk {
-    Box::new(|| String::from("thunk চলল"))
+    Box::new(|| String::from("thunk ran"))
 }
 
 fn parse_age(s: &str) -> Res<u8> {
-    s.parse().map_err(|_| format!("'{}' বয়স নয়", s))
+    s.parse().map_err(|_| format!("'{}' is not an age", s))
 }
 
 // never type: কখনো ফেরে না
 fn fail(msg: &str) -> ! {
-    panic!("মারাত্মক: {}", msg);
+    panic!("fatal: {}", msg);
 }
 
 // ?Sized: str, [T]-ও নিতে পারে
@@ -36,7 +36,7 @@ const fn factorial(n: u64) -> u64 {
 
 const FACT_10: u64 = factorial(10); // বাইনারিতে আগে থেকেই 3628800
 const SECONDS_PER_DAY: u32 = 24 * 60 * 60;
-static GREETING: &str = "স্বাগতম";
+static GREETING: &str = "welcome";
 
 fn main() {
     let d: Kilometers = 5;
@@ -44,13 +44,13 @@ fn main() {
     println!("{}", d + x); // alias আসলে i32, তাই মেশানো যায় (newtype হলে যেত না)
 
     println!("{}", make()());
-    println!("{:?} | {}", parse_age("12"), parse_age("বারো").unwrap_err());
+    println!("{:?} | {}", parse_age("12"), parse_age("twelve").unwrap_err());
 
     // ! যেকোনো টাইপে রূপান্তরিত হয়
     let input = "7";
     let n: u32 = match input.parse() {
         Ok(v) => v,
-        Err(_) => fail("সংখ্যা নয়"), // টাইপ !, তাই u32 হিসেবে চলে
+        Err(_) => fail("not a number"), // টাইপ !, তাই u32 হিসেবে চলে
     };
     let mut total = 0;
     for i in 0..10 {
@@ -59,12 +59,12 @@ fn main() {
     }
     println!("{} {}", n, total);
 
-    println!("{} {}", show("str সরাসরি"), show(&42));
+    println!("{} {}", show("a str directly"), show(&42));
 
-    println!("10! = {}, দিনে {} সেকেন্ড, {}", FACT_10, SECONDS_PER_DAY, GREETING);
+    println!("10! = {}, {} seconds per day, {}", FACT_10, SECONDS_PER_DAY, GREETING);
 
     // const ব্লক: কম্পাইল টাইমে assert
     const { assert!(SECONDS_PER_DAY == 86_400) };
     let arr = [0u8; factorial(4) as usize]; // অ্যারের দৈর্ঘ্যও const fn থেকে
-    println!("অ্যারের দৈর্ঘ্য {}", arr.len());
+    println!("array length {}", arr.len());
 }

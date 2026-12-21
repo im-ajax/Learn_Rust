@@ -9,7 +9,7 @@ struct Student {
 
 impl fmt::Display for Student {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{} (শ্রেণি {})", self.name, self.class)
+        write!(f, "{} (class {})", self.name, self.class)
     }
 }
 
@@ -28,26 +28,26 @@ struct Pixel {
 }
 
 fn main() {
-    let a = Student { class: 7, name: String::from("রিয়া") };
+    let a = Student { class: 7, name: String::from("Riya") };
     let b = a.clone();
     // {} = Display (মানুষের জন্য), {:?} = Debug (প্রোগ্রামারের জন্য; বাংলা কার-চিহ্ন \u{..} কোডে দেখায়)
     println!("{} | {:?}", a, b);
-    println!("সমান? {}", a == b);
+    println!("equal? {}", a == b);
 
     let mut list = vec![
-        Student { class: 8, name: String::from("অমিত") },
-        Student { class: 6, name: String::from("জয়া") },
+        Student { class: 8, name: String::from("Amit") },
+        Student { class: 6, name: String::from("Joya") },
         a.clone(),
-        Student { class: 6, name: String::from("বিনু") },
+        Student { class: 6, name: String::from("Binu") },
     ];
     list.sort(); // Ord: আগে class, তারপর name
     for s in &list {
         println!("  {}", s);
     }
-    println!("সবচেয়ে উঁচু শ্রেণি: {}", list.iter().max().unwrap());
+    println!("highest class: {}", list.iter().max().unwrap());
 
     let set: HashSet<Student> = list.into_iter().chain([b]).collect(); // Hash + Eq
-    println!("অনন্য ছাত্র: {}", set.len());
+    println!("unique students: {}", set.len());
 
     let s = Settings { volume: 7, ..Default::default() };
     println!("{:?}", s);

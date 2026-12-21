@@ -1,0 +1,17 @@
+cargo fmt                      # format the code nicely (rustfmt)
+cargo clippy                   # 700+ lints: catches mistakes, slow and outdated code
+cargo clippy --fix             # apply many suggestions automatically
+cargo doc --open               # docs for your crate and all its dependencies
+cargo test                     # unit + integration + doc test
+cargo bench                    # benchmarks (criterion)
+cargo build --release --timings  # where compile time goes (HTML report)
+cargo tree                     # dependency tree
+cargo update                   # update Cargo.lock
+cargo install cargo-audit && cargo audit       # look for known security vulnerabilities
+cargo install flamegraph && cargo flamegraph   # where CPU time goes
+cargo install cargo-expand && cargo expand     # see macros expanded
+cargo +nightly miri test       # find undefined behaviour in unsafe code
+
+# minimum supported Rust version (MSRV) in Cargo.toml:
+# [package]
+# rust-version = "1.85"

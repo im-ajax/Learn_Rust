@@ -10,9 +10,9 @@ enum ConfigError {
 impl fmt::Display for ConfigError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
-            ConfigError::MissingHost => write!(f, "host নেই"),
-            ConfigError::MissingPort => write!(f, "port নেই"),
-            ConfigError::BadPort(p) => write!(f, "ভুল port: {}", p),
+            ConfigError::MissingHost => write!(f, "host missing"),
+            ConfigError::MissingPort => write!(f, "port missing"),
+            ConfigError::BadPort(p) => write!(f, "bad port: {}", p),
         }
     }
 }
@@ -38,10 +38,10 @@ fn parse_config(text: &str) -> Result<(String, u16), ConfigError> {
 }
 
 fn main() {
-    for t in ["host=localhost;port=8080", "host=x", "host=x;port=ঢাকা"] {
+    for t in ["host=localhost;port=8080", "host=x", "host=x;port=dhaka"] {
         match parse_config(t) {
             Ok((h, p)) => println!("{} → {}:{}", t, h, p),
-            Err(e) => println!("{} → এরর: {}", t, e),
+            Err(e) => println!("{} → error: {}", t, e),
         }
     }
 }

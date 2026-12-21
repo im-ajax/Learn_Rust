@@ -18,7 +18,7 @@ fn main() {
     for h in hs {
         h.join().unwrap();
     }
-    println!("Mutex কাউন্টার: {}", *counter.lock().unwrap());
+    println!("Mutex counter: {}", *counter.lock().unwrap());
 
     // ২. Atomic: lock ছাড়া
     let hits = Arc::new(AtomicUsize::new(0));
@@ -35,7 +35,7 @@ fn main() {
     for h in hs {
         h.join().unwrap();
     }
-    println!("Atomic কাউন্টার: {}", hits.load(Ordering::Relaxed));
+    println!("Atomic counter: {}", hits.load(Ordering::Relaxed));
 
     // ৩. RwLock: অনেক পাঠক একসাথে
     let config = Arc::new(RwLock::new(String::from("v1")));
@@ -44,7 +44,7 @@ fn main() {
             let c = Arc::clone(&config);
             thread::spawn(move || {
                 let r = c.read().unwrap(); // একাধিক read একসাথে চলে
-                format!("পাঠক {} দেখল {}", i, *r)
+                format!("reader {} saw {}", i, *r)
             })
         })
         .collect();
@@ -55,7 +55,7 @@ fn main() {
         let mut w = config.write().unwrap(); // লেখক একা
         w.push_str(" → v2");
     }
-    println!("নতুন কনফিগ: {}", config.read().unwrap());
+    println!("new config: {}", config.read().unwrap());
 
     // ৪. Mutex-এ জটিল ডেটা
     let log = Arc::new(Mutex::new(Vec::new()));
@@ -67,5 +67,5 @@ fn main() {
     });
     let mut v = log.lock().unwrap().clone();
     v.sort();
-    println!("লগ: {:?}", v);
+    println!("log: {:?}", v);
 }

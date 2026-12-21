@@ -1,6 +1,6 @@
 fn main() {
     let s = "বাংলা Rust";
-    println!("বাইট: {}, char: {}", s.len(), s.chars().count());
+    println!("bytes: {}, chars: {}", s.len(), s.chars().count());
 
     // char ধরে ধরে
     for c in "বাংলা".chars() {
@@ -10,7 +10,7 @@ fn main() {
 
     // বাইট অবস্থানসহ char
     for (i, c) in "আম".char_indices() {
-        println!("বাইট {} থেকে: {}", i, c);
+        println!("from byte {}: {}", i, c);
     }
 
     // নিরাপদ slice

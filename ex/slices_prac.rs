@@ -14,7 +14,7 @@ fn middle(v: &[i32]) -> &[i32] {
 }
 
 fn main() {
-    println!("{}", first_word("আমার সোনার বাংলা"));
+    println!("{}", first_word("My Golden Bengal"));
     println!("{:?}", middle(&[1, 2, 3, 4, 5]));
     println!("{:?}", middle(&[7]));
 }

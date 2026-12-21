@@ -4,9 +4,9 @@ mod parser {
 
     #[derive(Debug, Error)]
     pub enum ParseError {
-        #[error("লাইন {line}: '=' পাওয়া যায়নি")]
+        #[error("line {line}: '=' not found")]
         MissingEquals { line: usize },
-        #[error("লাইন {line}: '{key}'-এর মান সংখ্যা নয়")]
+        #[error("line {line}: value of '{key}' is not a number")]
         BadNumber {
             line: usize,
             key: String,
@@ -30,25 +30,25 @@ mod parser {
 use anyhow::{bail, Context, Result};
 
 fn load(name: &str, text: &str) -> Result<i64> {
-    let pairs = parser::parse(text).with_context(|| format!("'{}' কনফিগ পড়তে গিয়ে", name))?;
+    let pairs = parser::parse(text).with_context(|| format!("while reading the '{}' config", name))?;
     if pairs.is_empty() {
-        bail!("'{}' খালি", name);
+        bail!("'{}' is empty", name);
     }
     Ok(pairs.iter().map(|(_, v)| v).sum())
 }
 
 fn main() {
-    for (name, text) in [("ভালো", "a = 1\nb = 2"), ("খারাপ", "a = 1\nb = দুই"), ("ভাঙা", "a 1"), ("খালি", "")] {
+    for (name, text) in [("good", "a = 1\nb = 2"), ("bad", "a = 1\nb = two"), ("broken", "a 1"), ("empty", "")] {
         match load(name, text) {
-            Ok(sum) => println!("{}: যোগফল {}", name, sum),
+            Ok(sum) => println!("{}: sum {}", name, sum),
             Err(e) => {
                 println!("{}: {}", name, e); // শুধু উপরের বার্তা
                 for cause in e.chain().skip(1) {
-                    println!("    কারণ: {}", cause); // পুরো কারণের চেইন
+                    println!("    cause: {}", cause); // পুরো কারণের চেইন
                 }
                 // কলার চাইলে নির্দিষ্ট এরর টাইপ ধরতে পারে
                 if let Some(parser::ParseError::BadNumber { key, .. }) = e.downcast_ref::<parser::ParseError>() {
-                    println!("    (ঠিক করতে হবে কী: {})", key);
+                    println!("    (key to fix: {})", key);
                 }
             }
         }

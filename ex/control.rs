@@ -1,34 +1,34 @@
 fn main() {
     let marks = 72;
     if marks >= 80 {
-        println!("দারুণ! A+");
+        println!("Excellent! A+");
     } else if marks >= 60 {
-        println!("ভালো! A");
+        println!("Good! A");
     } else if marks >= 40 {
-        println!("পাস");
+        println!("pass");
     } else {
-        println!("আবার চেষ্টা করো");
+        println!("try again");
     }
 
     // if একটি expression: সরাসরি মান দেয়
     let grade = if marks >= 80 { "A+" } else if marks >= 60 { "A" } else { "B" };
-    println!("গ্রেড: {}", grade);
+    println!("grade: {}", grade);
 
     let temperature = 34;
-    let advice = if temperature > 30 { "পানি বেশি খাও" } else { "আরামে থাকো" };
+    let advice = if temperature > 30 { "drink more water" } else { "stay comfortable" };
     println!("{}", advice);
 
     // শর্তে && ও ||
     let is_weekend = true;
     let has_homework = false;
     if is_weekend && !has_homework {
-        println!("খেলার সময়!");
+        println!("time to play!");
     }
 
     let n = 0;
     if n != 0 {
-        println!("শূন্য নয়");
+        println!("not zero");
     } else {
-        println!("শূন্য");
+        println!("zero");
     }
 }

@@ -21,7 +21,7 @@ fn is_palindrome(s: &str) -> bool {
 }
 
 fn main() {
-    println!("{:?}", stats("আমি রাস্ট শিখি"));
+    println!("{:?}", stats("I learn Rust"));
     println!("{}", title_case("hello rust world"));
     println!("{} {}", is_palindrome("Racecar"), is_palindrome("rust"));
 }

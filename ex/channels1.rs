@@ -6,12 +6,12 @@ fn main() {
     // একটি প্রেরক
     let (tx, rx) = mpsc::channel();
     thread::spawn(move || {
-        let msg = String::from("হ্যালো main!");
+        let msg = String::from("hello main!");
         tx.send(msg).unwrap();
         // println!("{}", msg); // এরর: msg পাঠানো হয়ে গেছে
     });
     let got = rx.recv().unwrap(); // অপেক্ষা করে
-    println!("পেলাম: {}", got);
+    println!("received: {}", got);
 
     // একাধিক প্রেরক
     let (tx, rx) = mpsc::channel();
@@ -19,7 +19,7 @@ fn main() {
         let tx = tx.clone();
         thread::spawn(move || {
             for j in 1..=2 {
-                tx.send(format!("কর্মী {} → বার্তা {}", id, j)).unwrap();
+                tx.send(format!("worker {} → message {}", id, j)).unwrap();
                 thread::sleep(Duration::from_millis(2));
             }
         });
@@ -31,7 +31,7 @@ fn main() {
     for m in &all {
         println!("{}", m);
     }
-    println!("মোট {}টি বার্তা", all.len());
+    println!("{} messages in total", all.len());
 
     // try_recv আর recv_timeout
     let (tx, rx) = mpsc::channel::<i32>();

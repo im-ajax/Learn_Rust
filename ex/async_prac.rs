@@ -9,7 +9,7 @@ async fn check(site: &'static str, latency: u64) -> (&'static str, u64) {
 
 #[tokio::main]
 async fn main() {
-    let sites = [("ঢাকা.example", 120), ("চট্টগ্রাম.example", 80), ("সিলেট.example", 450), ("খুলনা.example", 250), ("রাজশাহী.example", 600)];
+    let sites = [("dhaka.example", 120), ("chattogram.example", 80), ("sylhet.example", 450), ("khulna.example", 250), ("rajshahi.example", 600)];
     let serial: u64 = sites.iter().map(|s| s.1).sum();
     let start = Instant::now();
 
@@ -30,5 +30,5 @@ async fn main() {
         println!("{}", l);
     }
     let took = start.elapsed().as_millis();
-    println!("মোট সময় ~{}ms (ক্রমানুসারে হলে {}ms)", took / 100 * 100, serial);
+    println!("total time ~{}ms (one after another: {}ms)", took / 100 * 100, serial);
 }

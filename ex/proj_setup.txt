@@ -5,7 +5,7 @@ cargo add serde --features derive
 cargo add serde_json anyhow thiserror
 
 # চালানো (-- এর পরের অংশ আমাদের প্রোগ্রামের আর্গুমেন্ট):
-cargo run -- add "রাস্ট শিখব" --priority high
+cargo run -- add "learn Rust" --priority high
 cargo run -- list
 cargo run -- done 1
 cargo run -- --help

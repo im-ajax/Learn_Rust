@@ -1,5 +1,5 @@
 fn main() {
-    println!("নাম: রিয়া");
-    println!("শ্রেণি: সপ্তম");
-    println!("প্রিয় খাবার: খিচুড়ি");
+    println!("name: Riya");
+    println!("class: seventh");
+    println!("favourite food: khichuri");
 }

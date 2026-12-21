@@ -3,27 +3,27 @@ use std::cmp::Ordering;
 use std::io;
 
 fn main() {
-    println!("সংখ্যাটি অনুমান করো!");
+    println!("Guess the number!");
     let secret = rand::thread_rng().gen_range(1..=100);
 
     loop {
-        println!("তোমার অনুমান লেখো:");
+        println!("enter your guess:");
         let mut guess = String::new();
         io::stdin()
             .read_line(&mut guess)
-            .expect("লাইন পড়া যায়নি");
+            .expect("could not read the line");
 
         let guess: u32 = match guess.trim().parse() {
             Ok(num) => num,
             Err(_) => continue, // সংখ্যা নয়? আবার জিজ্ঞেস করো
         };
 
-        println!("তুমি অনুমান করেছ: {}", guess);
+        println!("you guessed: {}", guess);
         match guess.cmp(&secret) {
-            Ordering::Less => println!("খুব ছোট!"),
-            Ordering::Greater => println!("খুব বড়!"),
+            Ordering::Less => println!("too small!"),
+            Ordering::Greater => println!("too big!"),
             Ordering::Equal => {
-                println!("তুমি জিতেছ!");
+                println!("You win!");
                 break;
             }
         }

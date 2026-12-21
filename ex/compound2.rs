@@ -1,9 +1,9 @@
 fn main() {
     let marks = [85, 90, 78, 92];      // [i32; 4]
     let zeros = [0; 5];               // [0, 0, 0, 0, 0]
-    let days: [&str; 3] = ["শনি", "রবি", "সোম"];
+    let days: [&str; 3] = ["Sat", "Sun", "Mon"];
 
-    println!("প্রথম: {}, শেষ: {}", marks[0], marks[marks.len() - 1]);
+    println!("first: {}, last: {}", marks[0], marks[marks.len() - 1]);
     println!("{:?} {:?}", zeros, days);
 
     let mut scores = [10, 20, 30];
@@ -18,6 +18,6 @@ fn main() {
     for m in marks {
         sum += m;
     }
-    println!("যোগফল: {}", sum);
-    println!("সর্বোচ্চ: {:?}", marks.iter().max());
+    println!("sum: {}", sum);
+    println!("max: {:?}", marks.iter().max());
 }

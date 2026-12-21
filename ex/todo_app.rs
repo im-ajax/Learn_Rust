@@ -30,9 +30,9 @@ mod list {
 
     #[derive(Debug, Error, PartialEq)]
     pub enum TodoError {
-        #[error("#{0} নম্বর কাজ পাওয়া যায়নি")]
+        #[error("task #{0} not found")]
         NotFound(u32),
-        #[error("খালি কাজ যোগ করা যায় না")]
+        #[error("cannot add an empty task")]
         Empty,
     }
 
@@ -93,13 +93,13 @@ mod store {
         if !path.exists() {
             return Ok(TodoList::default());
         }
-        let text = std::fs::read_to_string(path).with_context(|| format!("{} পড়া গেল না", path.display()))?;
-        serde_json::from_str(&text).with_context(|| format!("{} ফাইলের JSON নষ্ট", path.display()))
+        let text = std::fs::read_to_string(path).with_context(|| format!("could not read {}", path.display()))?;
+        serde_json::from_str(&text).with_context(|| format!("the JSON in {} is broken", path.display()))
     }
 
     pub fn save(path: &Path, list: &TodoList) -> Result<()> {
         let json = serde_json::to_string_pretty(list)?;
-        std::fs::write(path, json).with_context(|| format!("{} লেখা গেল না", path.display()))
+        std::fs::write(path, json).with_context(|| format!("could not write {}", path.display()))
     }
 }
 
@@ -107,7 +107,7 @@ mod store {
 use task::Priority;
 
 #[derive(Parser, Debug)]
-#[command(name = "todo", version, about = "রাস্টে লেখা ছোট্ট টুডু অ্যাপ")]
+#[command(name = "todo", version, about = "a tiny todo app written in Rust")]
 struct Cli {
     /// কাজের ফাইল
     #[arg(long, default_value = "/tmp/todo_demo.json")]
@@ -143,26 +143,26 @@ fn run(cli: Cli) -> Result<()> {
     match cli.cmd {
         Command::Add { text, priority } => {
             let t = list.add(&text, priority)?;
-            println!("✓ যোগ হলো #{}: {}", t.id, t.text);
+            println!("✓ added #{}: {}", t.id, t.text);
         }
         Command::List { all } => {
             let tasks = list.sorted(all);
             if tasks.is_empty() {
-                println!("🎉 কোনো কাজ বাকি নেই!");
+                println!("🎉 nothing left to do!");
             }
             for t in tasks {
                 let mark = if t.done { "✔" } else { "☐" };
                 let pr = match t.priority {
-                    Priority::High => "উচ্চ",
-                    Priority::Medium => "মাঝারি",
-                    Priority::Low => "নিম্ন",
+                    Priority::High => "high",
+                    Priority::Medium => "medium",
+                    Priority::Low => "low",
                 };
                 println!("{} #{:<2} [{}] {}", mark, t.id, pr, t.text);
             }
         }
-        Command::Done { id } => println!("✔ শেষ: {}", list.complete(id)?.text),
-        Command::Remove { id } => println!("🗑 মুছে ফেলা হলো: {}", list.remove(id)?.text),
-        Command::Clear => println!("{}টি শেষ হওয়া কাজ সরানো হলো", list.clear_done()),
+        Command::Done { id } => println!("✔ done: {}", list.complete(id)?.text),
+        Command::Remove { id } => println!("🗑 removed: {}", list.remove(id)?.text),
+        Command::Clear => println!("removed {} finished tasks", list.clear_done()),
     }
     store::save(&cli.file, &list)?;
     Ok(())
@@ -174,9 +174,9 @@ fn main() -> Result<()> {
     // আসল অ্যাপে শুধু: run(Cli::parse())
     // এখানে কয়েকটি কমান্ড পরপর চালিয়ে দেখাচ্ছি, যেন টার্মিনালে লেখা হয়েছে:
     let demo = [
-        "todo add দুধ_কিনব --priority low",
-        "todo add রাস্ট_শিখব -p high",
-        "todo add হোমওয়ার্ক",
+        "todo add buy_milk --priority low",
+        "todo add learn_Rust -p high",
+        "todo add homework",
         "todo list",
         "todo done 2",
         "todo done 9",
@@ -192,14 +192,14 @@ fn main() -> Result<()> {
         match Cli::try_parse_from(&args) {
             Ok(cli) => {
                 if let Err(e) = run(cli) {
-                    println!("এরর: {:#}", e); // {:#} পুরো context চেইন দেখায়
+                    println!("error: {:#}", e); // {:#} পুরো context চেইন দেখায়
                 }
             }
             Err(e) => println!("{}", e.to_string().lines().next().unwrap_or("")),
         }
     }
 
-    let saved = std::fs::read_to_string("/tmp/todo_demo.json").context("ফাইল নেই")?;
+    let saved = std::fs::read_to_string("/tmp/todo_demo.json").context("file missing")?;
     println!("\n--- todos.json ---\n{}", saved);
     Ok(())
 }

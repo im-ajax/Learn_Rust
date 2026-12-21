@@ -12,7 +12,7 @@ struct Excerpt<'a> {
 impl<'a> Excerpt<'a> {
     // নিয়ম ৩: ফেরত self-এর lifetime পায়
     fn announce(&self, msg: &str) -> &str {
-        println!("ঘোষণা: {}", msg);
+        println!("announcement: {}", msg);
         self.part
     }
     // স্পষ্টভাবে 'a ফেরত: Excerpt মরে গেলেও টুকরো বেঁচে থাকে
@@ -33,11 +33,11 @@ fn parse_line(line: &str) -> Option<KeyValue<'_>> {
 }
 
 fn main() {
-    let novel = String::from("অনেক দিন আগে। এক রাজা ছিল।");
+    let novel = String::from("Long ago. There was a king.");
     let sentence = novel.split('।').next().unwrap();
     let ex = Excerpt { part: sentence };
     println!("{:?}", ex);
-    println!("{}", ex.announce("মনোযোগ দিন"));
+    println!("{}", ex.announce("attention please"));
 
     let piece;
     {
@@ -46,11 +46,11 @@ fn main() {
     }
     println!("{}", first_word(piece, " "));
 
-    let config = String::from("name = রিয়া\nage = 12\nভুল লাইন");
+    let config = String::from("name = Riya\nage = 12\nbad line");
     for line in config.lines() {
         match parse_line(line) {
             Some(kv) => println!("{} → {}", kv.key, kv.value),
-            None => println!("বোঝা গেল না: {}", line),
+            None => println!("could not parse: {}", line),
         }
     }
 }

@@ -15,7 +15,7 @@ struct UserId(u64);
 struct OrderId(u64);
 
 fn find_user(id: UserId) -> String {
-    format!("ব্যবহারকারী #{}", id.0)
+    format!("user #{}", id.0)
 }
 
 // ৩. Extension trait: std-এর টাইপে নতুন মেথড
@@ -56,24 +56,24 @@ trait Animal {
 }
 struct Bird;
 struct Cat;
-impl Animal for Bird { const LEGS: u32 = 2; fn name(&self) -> &'static str { "পাখি" } }
-impl Animal for Cat { const LEGS: u32 = 4; fn name(&self) -> &'static str { "বিড়াল" } }
+impl Animal for Bird { const LEGS: u32 = 2; fn name(&self) -> &'static str { "bird" } }
+impl Animal for Cat { const LEGS: u32 = 4; fn name(&self) -> &'static str { "cat" } }
 
 fn legs<A: Animal>(a: &A) -> String {
-    format!("{}-এর পা {}টি", a.name(), A::LEGS)
+    format!("a {} has {} legs", a.name(), A::LEGS)
 }
 
 fn main() {
-    println!("{}", Wrapper(vec![String::from("আম"), String::from("জাম")]));
+    println!("{}", Wrapper(vec![String::from("mango"), String::from("berry")]));
 
     let u = UserId(7);
     let _o = OrderId(7);
     println!("{}", find_user(u));
     // find_user(_o); // এরর: expected `UserId`, found `OrderId` — একই সংখ্যা, ভিন্ন অর্থ!
 
-    println!("{} শব্দ, চিৎকার? {} {}", "আমি রাস্ট শিখি".word_count(), "HELLO RUST".is_shouting(), "Hello".is_shouting());
+    println!("{} words, shouting? {} {}", "I learn Rust".word_count(), "HELLO RUST".is_shouting(), "Hello".is_shouting());
 
-    println!("ত্রিভুজ {}, বর্গ {}", shapes::Tri.sides(), shapes::Sq.sides());
+    println!("triangle {}, square {}", shapes::Tri.sides(), shapes::Sq.sides());
 
     println!("{} | {}", legs(&Bird), legs(&Cat));
 }

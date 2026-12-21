@@ -8,11 +8,11 @@ fn main() {
     }
     let mut v: Vec<(&str, usize)> = counts.into_iter().collect();
     v.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));
-    println!("শীর্ষ ৩: {:?}", &v[..3]);
+    println!("top 3: {:?}", &v[..3]);
 
     let mut sorted: BTreeMap<&str, usize> = BTreeMap::new();
     for w in text.split_whitespace() {
         *sorted.entry(w).or_insert(0) += 1;
     }
-    println!("বর্ণানুক্রমে: {:?}", sorted);
+    println!("alphabetical: {:?}", sorted);
 }

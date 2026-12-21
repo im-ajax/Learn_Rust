@@ -22,7 +22,7 @@ impl<'a> Tokenizer<'a> {
 }
 
 fn main() {
-    let text = String::from("  রাস্ট   দ্রুত আর নিরাপদ ");
+    let text = String::from("  Rust   is fast and safe ");
     let words: Vec<&str>;
     {
         let mut t = Tokenizer::new(&text);
@@ -32,5 +32,5 @@ fn main() {
         }
         words = v;
     } // t এখানে মরে গেল, কিন্তু words এখনো বৈধ — কারণ ওরা text-এর lifetime 'a-তে বাঁধা
-    println!("{} শব্দ: {}", words.len(), words.join(" | "));
+    println!("{} words: {}", words.len(), words.join(" | "));
 }

@@ -17,14 +17,14 @@ fn main() {
     let b = nums.par_iter().filter(|&&n| is_prime(n)).count(); // শুধু iter → par_iter!
     let par = t.elapsed();
 
-    println!("মৌলিক সংখ্যা: {} = {}", a, b);
-    println!("থ্রেড: {}, সমান্তরালে দ্রুত? {}", rayon::current_num_threads(), par < seq);
+    println!("primes: {} = {}", a, b);
+    println!("threads: {}, faster in parallel? {}", rayon::current_num_threads(), par < seq);
 
     // sort, map, reduce — সবই সমান্তরাল
     let mut words: Vec<String> = (0..200_000).map(|i| format!("w{}", (i * 7919) % 200_000)).collect();
     words.par_sort();
     let total_len: usize = words.par_iter().map(|w| w.len()).sum();
-    println!("সাজানো প্রথম: {}, মোট অক্ষর {}", words[0], total_len);
+    println!("first after sorting: {}, total letters {}", words[0], total_len);
 
     // join: দুটো কাজ একসাথে
     let (x, y) = rayon::join(|| (1..=1000u64).sum::<u64>(), || (1..=20u64).product::<u64>());

@@ -8,29 +8,29 @@ fn main() {
 
     loop {
         if tries == 10 {
-            println!("হেরে গেছ! সংখ্যাটি ছিল {}", secret);
+            println!("You lost! The number was {}", secret);
             break;
         }
-        println!("অনুমান লেখো ({} বার বাকি):", 10 - tries);
+        println!("enter a guess ({} tries left):", 10 - tries);
         let mut guess = String::new();
-        io::stdin().read_line(&mut guess).expect("পড়া যায়নি");
+        io::stdin().read_line(&mut guess).expect("could not read");
         let guess: u32 = match guess.trim().parse() {
             Ok(n) => n,
             Err(_) => {
-                println!("শুধু সংখ্যা লেখো!");
+                println!("numbers only!");
                 continue;
             }
         };
         if !(1..=100).contains(&guess) {
-            println!("১ থেকে ১০০-এর মধ্যে লেখো!");
+            println!("enter a number between 1 and 100!");
             continue;
         }
         tries += 1;
         match guess.cmp(&secret) {
-            Ordering::Less => println!("খুব ছোট!"),
-            Ordering::Greater => println!("খুব বড়!"),
+            Ordering::Less => println!("too small!"),
+            Ordering::Greater => println!("too big!"),
             Ordering::Equal => {
-                println!("জিতেছ! মোট চেষ্টা: {}", tries);
+                println!("You win! total tries: {}", tries);
                 break;
             }
         }

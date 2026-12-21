@@ -4,7 +4,7 @@ use std::slice;
 fn my_split_at_mut(v: &mut [i32], mid: usize) -> (&mut [i32], &mut [i32]) {
     let len = v.len();
     let ptr = v.as_mut_ptr();
-    assert!(mid <= len, "mid সীমার বাইরে");
+    assert!(mid <= len, "mid out of bounds");
     // SAFETY: mid <= len যাচাই করা হয়েছে, তাই দুটি অংশ বৈধ মেমরিতে এবং একে অপরকে ছোঁয় না।
     // ptr একটি বৈধ &mut [i32] থেকে এসেছে, আর ফেরত lifetime ইনপুটের সাথে বাঁধা।
     unsafe { (slice::from_raw_parts_mut(ptr, mid), slice::from_raw_parts_mut(ptr.add(mid), len - mid)) }
@@ -35,7 +35,7 @@ fn main() {
     // ঠিকানা থেকে pointer — dereference করলে UB! (তাই করছি না)
     let addr = 0x12345usize;
     let _danger = addr as *const i32;
-    println!("pointer বানালাম, কিন্তু dereference করিনি: {:?}", _danger);
+    println!("made a pointer, but did not dereference it: {:?}", _danger);
 
     let x = 21;
     println!("read_twice = {}", unsafe { read_twice(&x) });
@@ -52,7 +52,7 @@ fn main() {
 
     // union: একই বাইট দুভাবে দেখা
     let u = IntOrFloat { f: 1.0 };
-    println!("1.0f32-এর বিট: {:#x}", unsafe { u.i });
+    println!("bits of 1.0f32: {:#x}", unsafe { u.i });
     // let bad = u.f; // এরর E0133: union-এর ফিল্ড পড়া unsafe (বানানো/লেখা নিরাপদ)
 
     // নিরাপদ বিকল্প প্রায়ই আছে!

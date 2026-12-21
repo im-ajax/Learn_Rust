@@ -1,0 +1,10 @@
+pub trait Future {
+    type Output;
+    // the executor calls this again and again: "make progress"
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output>;
+}
+
+pub enum Poll<T> {
+    Ready(T),   // done! here's the value
+    Pending,    // not yet; I'll call cx's waker when ready
+}

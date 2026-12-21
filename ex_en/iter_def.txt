@@ -1,0 +1,10 @@
+pub trait Iterator {
+    type Item;                                  // what it yields
+    fn next(&mut self) -> Option<Self::Item>;   // give me the next one, None when done
+
+    // the other 70+ methods have default implementations:
+    // fn map<B, F>(self, f: F) -> Map<Self, F> where F: FnMut(Self::Item) -> B { … }
+    // fn filter<P>(self, p: P) -> Filter<Self, P> { … }
+    // fn sum<S>(self) -> S { … }
+    // …
+}

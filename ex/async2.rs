@@ -12,14 +12,14 @@ async fn slow(ms: u64) -> u64 {
 async fn main() {
     // select!: যেটা আগে শেষ, সেটা জেতে; বাকিটা বাতিল (drop)
     tokio::select! {
-        v = slow(50) => println!("select!: দ্রুতটা জিতল {}ms", v),
-        v = slow(500) => println!("select!: ধীরটা জিতল {}ms", v),
+        v = slow(50) => println!("select!: the fast one won {}ms", v),
+        v = slow(500) => println!("select!: the slow one won {}ms", v),
     }
 
     // timeout
     match timeout(Duration::from_millis(100), slow(300)).await {
-        Ok(v) => println!("সময়মতো {}", v),
-        Err(_) => println!("timeout! ১০০ms-এর বেশি লেগেছে"),
+        Ok(v) => println!("on time {}", v),
+        Err(_) => println!("timeout! took more than 100ms"),
     }
 
     // async channel
@@ -28,12 +28,12 @@ async fn main() {
         let tx = tx.clone();
         tokio::spawn(async move {
             sleep(Duration::from_millis(10 * id)).await;
-            tx.send(format!("প্রযোজক {}", id)).await.unwrap();
+            tx.send(format!("producer {}", id)).await.unwrap();
         });
     }
     drop(tx);
     while let Some(m) = rx.recv().await {
-        println!("পেলাম: {}", m);
+        println!("received: {}", m);
     }
 
     // oneshot: একবারের উত্তর
@@ -41,7 +41,7 @@ async fn main() {
     tokio::spawn(async move {
         tx.send(42).unwrap();
     });
-    println!("oneshot উত্তর: {}", rx.await.unwrap());
+    println!("oneshot answer: {}", rx.await.unwrap());
 
     // tokio::sync::Mutex: .await-এর পার পর্যন্ত লক ধরে রাখা যায়
     let shared = Arc::new(Mutex::new(Vec::new()));
@@ -63,12 +63,12 @@ async fn main() {
 
     // spawn_blocking: CPU-ভারী কাজ আলাদা থ্রেডপুলে
     let sum = tokio::task::spawn_blocking(|| (1..=10_000_000u64).sum::<u64>()).await.unwrap();
-    println!("spawn_blocking যোগফল: {}", sum);
+    println!("spawn_blocking sum: {}", sum);
 
     // interval: নিয়মিত টিক
     let mut iv = tokio::time::interval(Duration::from_millis(20));
     for i in 1..=3 {
         iv.tick().await;
-        println!("টিক {}", i);
+        println!("tick {}", i);
     }
 }

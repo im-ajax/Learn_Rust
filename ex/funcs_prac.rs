@@ -16,7 +16,7 @@ fn fibonacci(n: u32) -> u64 {
 
 fn main() {
     println!("37°C = {}°F", celsius_to_fahrenheit(37.0));
-    println!("10 জোড়? {}, 7 জোড়? {}", is_even(10), is_even(7));
+    println!("10 even? {}, 7 even? {}", is_even(10), is_even(7));
     for i in 0..10 {
         print!("{} ", fibonacci(i));
     }

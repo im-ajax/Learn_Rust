@@ -19,7 +19,7 @@ pub fn derive_hello(input: TokenStream) -> TokenStream {
     quote! {                                            // নতুন কোড বানাও
         impl #name {
             pub fn hello() {
-                println!("হ্যালো, আমি {}!", stringify!(#name));
+                println!("hello, I am {}!", stringify!(#name));
             }
         }
     }

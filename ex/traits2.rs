@@ -3,7 +3,7 @@ use std::fmt;
 trait Shape {
     fn area(&self) -> f64;
     fn name(&self) -> String {
-        String::from("আকার")
+        String::from("shape")
     }
 }
 
@@ -15,7 +15,7 @@ impl Shape for Circle {
         3.14159 * self.0 * self.0
     }
     fn name(&self) -> String {
-        String::from("বৃত্ত")
+        String::from("circle")
     }
 }
 
@@ -60,7 +60,7 @@ trait Describe {
 }
 impl<T: Shape> Describe for T {
     fn describe(&self) -> String {
-        format!("{} (ক্ষেত্রফল {:.2})", self.name(), self.area())
+        format!("{} (area {:.2})", self.name(), self.area())
     }
 }
 
@@ -72,7 +72,7 @@ fn main() {
         println!("{}: {:.2}", s.name(), s.area()); // রানটাইমে vtable দিয়ে
         total += s.area();
     }
-    println!("মোট: {:.2}", total);
+    println!("total: {:.2}", total);
 
     // &dyn দিয়েও চলে, Box লাগে না
     let r = Rect(1.0, 1.0);
@@ -80,11 +80,11 @@ fn main() {
     println!("{}", any_shape.area());
 
     println!("{}", Tag(String::from("rust")).label());
-    println!("{:?}", Basket(vec!["আম", "জাম"]).first());
+    println!("{:?}", Basket(vec!["mango", "berry"]).first());
     println!("{}", Circle(3.0).describe());
 
     println!(
-        "size: &Rect = {} বাইট, &dyn Shape = {} বাইট",
+        "size: &Rect = {} bytes, &dyn Shape = {} bytes",
         std::mem::size_of::<&Rect>(),
         std::mem::size_of::<&dyn Shape>()
     );

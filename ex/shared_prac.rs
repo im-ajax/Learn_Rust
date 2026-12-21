@@ -4,7 +4,7 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 
 fn main() {
-    let names = ["রিনা", "জয়", "মিতা"];
+    let names = ["Rina", "Joy", "Mita"];
     let bank: Arc<Mutex<HashMap<String, i64>>> =
         Arc::new(Mutex::new(names.iter().map(|n| (n.to_string(), 1000)).collect()));
     let transfers = Arc::new(AtomicU64::new(0));
@@ -38,5 +38,5 @@ fn main() {
     for n in names {
         println!("{}: {}", n, b[n]);
     }
-    println!("ট্রান্সফার: {}, মোট আগে {} পরে {} → {}", transfers.load(Ordering::Relaxed), before, after, if before == after { "ঠিক আছে ✓" } else { "ভুল!" });
+    println!("transfers: {}, total before {} after {} → {}", transfers.load(Ordering::Relaxed), before, after, if before == after { "OK ✓" } else { "wrong!" });
 }

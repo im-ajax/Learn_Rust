@@ -1,0 +1,39 @@
+// the handlers (the rest is like web_axum.rs)
+use axum::extract::Query;
+use axum::routing::{get, patch};
+
+#[derive(Deserialize)]
+struct Filter {
+    done: Option<bool>,
+}
+
+async fn list(State(db): State<AppState>, Query(f): Query<Filter>) -> Json<Vec<Todo>> {
+    let db = db.lock().unwrap();
+    Json(db.todos.iter().filter(|t| f.done.map_or(true, |d| t.done == d)).cloned().collect())
+}
+
+async fn toggle(State(db): State<AppState>, Path(id): Path<u32>) -> Result<Json<Todo>, AppError> {
+    let mut db = db.lock().unwrap();
+    let t = db.todos.iter_mut().find(|t| t.id == id).ok_or(AppError::NotFound(id))?;
+    t.done = !t.done;
+    Ok(Json(t.clone()))
+}
+
+async fn delete(State(db): State<AppState>, Path(id): Path<u32>) -> Result<StatusCode, AppError> {
+    let mut db = db.lock().unwrap();
+    let pos = db.todos.iter().position(|t| t.id == id).ok_or(AppError::NotFound(id))?;
+    db.todos.remove(pos);
+    Ok(StatusCode::NO_CONTENT)
+}
+
+// Router:
+//   .route("/todos", get(list).post(create))
+//   .route("/todos/{id}", get(get_one).patch(toggle).delete(delete))
+
+// tests (with web_test.rs's send()):
+//   send(&app, "POST", "/todos", r#"{"text":"a"}"#).await;
+//   assert_eq!(send(&app, "PATCH", "/todos/1", "").await.0, StatusCode::OK);
+//   assert_eq!(send(&app, "PATCH", "/todos/7", "").await.0, StatusCode::NOT_FOUND);
+//   let (_, body) = send(&app, "GET", "/todos?done=true", "").await;
+//   assert!(body.contains("\"done\":true"));
+//   assert_eq!(send(&app, "DELETE", "/todos/1", "").await.0, StatusCode::NO_CONTENT);

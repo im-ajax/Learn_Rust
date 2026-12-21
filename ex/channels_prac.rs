@@ -28,6 +28,6 @@ fn main() {
     for h in [a, b, c] {
         h.join().unwrap();
     }
-    println!("জোড় বর্গ: {:?}", evens);
-    println!("যোগফল: {}", evens.iter().sum::<u64>());
+    println!("even squares: {:?}", evens);
+    println!("sum: {}", evens.iter().sum::<u64>());
 }

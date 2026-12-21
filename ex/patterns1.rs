@@ -1,10 +1,10 @@
 fn describe(n: i32) -> &'static str {
     match n {
-        0 => "শূন্য",
-        1 | 2 | 3 => "ছোট",                 // যেকোনো একটি
-        4..=9 => "এক অঙ্কের",                // রেঞ্জ
-        x if x < 0 => "ঋণাত্মক",            // guard
-        _ => "বড়",                          // বাকি সব
+        0 => "zero",
+        1 | 2 | 3 => "small",                 // যেকোনো একটি
+        4..=9 => "single digit",                // রেঞ্জ
+        x if x < 0 => "negative",            // guard
+        _ => "big",                          // বাকি সব
     }
 }
 
@@ -12,9 +12,9 @@ fn grade(marks: u32) -> String {
     match marks {
         m @ 90..=100 => format!("A+ ({m})"), // @: রেঞ্জ মিলিয়ে মানটাও রাখা
         m @ 80..=89 => format!("A ({m})"),
-        m @ 40..=79 => format!("পাস ({m})"),
-        m @ 0..=39 => format!("ফেল ({m})"),
-        _ => String::from("অসম্ভব নম্বর"),
+        m @ 40..=79 => format!("pass ({m})"),
+        m @ 0..=39 => format!("fail ({m})"),
+        _ => String::from("impossible score"),
     }
 }
 
@@ -26,17 +26,17 @@ fn main() {
 
     let c = 'ক';
     let kind = match c {
-        'a'..='z' | 'A'..='Z' => "ইংরেজি",
-        'অ'..='ঔ' => "বাংলা স্বরবর্ণ",
-        'ক'..='হ' => "বাংলা ব্যঞ্জনবর্ণ",
-        _ => "অন্য কিছু",
+        'a'..='z' | 'A'..='Z' => "English letter",
+        'অ'..='ঔ' => "Bengali vowel",
+        'ক'..='হ' => "Bengali consonant",
+        _ => "something else",
     };
-    println!("{} হলো {}", c, kind);
+    println!("{} is {}", c, kind);
 
     let pair = (0, -3);
     match pair {
-        (0, y) => println!("x-অক্ষের ওপর নয়, y = {}", y),
+        (0, y) => println!("not on the x axis, y = {}", y),
         (x, 0) => println!("y = 0, x = {}", x),
-        _ => println!("অন্য কোথাও"),
+        _ => println!("somewhere else"),
     }
 }

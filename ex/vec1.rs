@@ -20,7 +20,7 @@ fn main() {
 
     // পড়া
     println!("{} {:?} {:?}", v[0], v.get(1), v.get(99));
-    println!("len={}, খালি? {}, আছে 20? {}", v.len(), v.is_empty(), v.contains(&20));
+    println!("len={}, empty? {}, has 20? {}", v.len(), v.is_empty(), v.contains(&20));
     println!("{:?} {:?}", v.first(), v.last());
 
     // ঘোরা: তিনভাবে
@@ -39,13 +39,13 @@ fn main() {
     nums.retain(|&x| x % 2 == 1);              // শুধু বিজোড় রাখো
     println!("{:?}", nums);
     nums.reverse();
-    println!("{:?} সর্বোচ্চ {:?}", nums, nums.iter().max());
+    println!("{:?} max {:?}", nums, nums.iter().max());
 
-    let mut words = vec!["কলা", "আম", "জাম"];
+    let mut words = vec!["banana", "mango", "berry"];
     words.sort();
     println!("{}", words.join(", "));
 
     let mut a = vec![1, 2];
     a.extend([3, 4]);                          // আরেকটা যোগ
-    println!("{:?} অংশ: {:?}", a, &a[1..3]);
+    println!("{:?} part: {:?}", a, &a[1..3]);
 }

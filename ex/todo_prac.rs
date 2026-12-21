@@ -43,8 +43,8 @@ fn main() {
         ],
     };
     let s = l.stats();
-    println!("মোট {}, শেষ {}, বাকি {}", s.total, s.done, s.left);
-    println!("বাকি — উচ্চ {}, মাঝারি {}, নিম্ন {}", s.by_priority[0], s.by_priority[1], s.by_priority[2]);
+    println!("total {}, done {}, left {}", s.total, s.done, s.left);
+    println!("left: high {}, medium {}, low {}", s.by_priority[0], s.by_priority[1], s.by_priority[2]);
     assert_eq!(s, Stats { total: 4, done: 1, left: 3, by_priority: [2, 1, 0] });
-    println!("টেস্ট পাস ✓");
+    println!("test passed ✓");
 }

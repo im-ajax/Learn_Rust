@@ -11,7 +11,7 @@ struct Excerpt<'a> {
 
 impl<'a> Excerpt<'a> {
     fn announce(&self, msg: &str) -> &str {
-        println!("ঘোষণা: {}", msg);
+        println!("announcement: {}", msg);
         self.part // elision নিয়ম ৩: self-এর lifetime পায়
     }
 }
@@ -21,14 +21,14 @@ fn main() {
     {
         let s2 = String::from("xyz");
         let r = longest(&s1, &s2);
-        println!("বড়টি: {}", r); // s2 বেঁচে থাকতেই ব্যবহার — ঠিক আছে
+        println!("the larger one: {}", r); // s2 বেঁচে থাকতেই ব্যবহার — ঠিক আছে
     }
 
-    let novel = String::from("একদা এক রাজা ছিল। তার তিন ছেলে।");
+    let novel = String::from("Once there was a king. He had three sons.");
     let first = novel.split('।').next().unwrap_or("");
     let ex = Excerpt { part: first };
-    println!("{}", ex.announce("প্রথম বাক্য"));
+    println!("{}", ex.announce("first sentence"));
 
-    let forever: &'static str = "আমি পুরো প্রোগ্রাম বাঁচি";
+    let forever: &'static str = "I live for the whole program";
     println!("{}", forever);
 }

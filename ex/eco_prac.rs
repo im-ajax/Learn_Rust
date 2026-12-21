@@ -24,8 +24,8 @@ fn default_port() -> u16 {
 }
 
 fn load(path: &str) -> Result<Config> {
-    let text = std::fs::read_to_string(path).with_context(|| format!("{} পড়া গেল না", path))?;
-    let cfg = serde_json::from_str(&text).with_context(|| format!("{}-এ ভুল কনফিগ", path))?;
+    let text = std::fs::read_to_string(path).with_context(|| format!("could not read {}", path))?;
+    let cfg = serde_json::from_str(&text).with_context(|| format!("bad config in {}", path))?;
     Ok(cfg)
 }
 

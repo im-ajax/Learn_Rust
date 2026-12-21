@@ -28,30 +28,30 @@ enum Role {
 
 fn main() -> Result<(), serde_json::Error> {
     let json = r#"{
-        "userName": "রিয়া",
+        "userName": "Riya",
         "age": 12,
-        "address": { "city": "ঢাকা", "zip": 1207 },
+        "address": { "city": "Dhaka", "zip": 1207 },
         "role": { "type": "admin", "level": 3 }
     }"#;
 
     let u: User = serde_json::from_str(json)?;
-    println!("নাম {}, শহর {}, শখ {:?}, role {:?}", u.user_name, u.address.city, u.hobbies.len(), u.role);
+    println!("name {}, city {}, hobbies {:?}, role {:?}", u.user_name, u.address.city, u.hobbies.len(), u.role);
 
     let back = serde_json::to_string(&u)?;
     println!("{}", back); // email নেই, কারণ None
 
     // ফেরত পড়লে একই হয়
     let again: User = serde_json::from_str(&back)?;
-    println!("গোল ঘুরে একই? {}", again == u);
+    println!("same after the round trip? {}", again == u);
 
     // টাইপ না জানলে: serde_json::Value
     let v: serde_json::Value = serde_json::from_str(r#"{"a": [1, 2, {"b": true}]}"#)?;
     println!("v[a][2][b] = {}", v["a"][2]["b"]);
-    let built = serde_json::json!({ "ভাষা": "Rust", "বছর": 2015, "নিরাপদ": true });
-    println!("{}", built["ভাষা"].as_str().unwrap());
+    let built = serde_json::json!({ "language": "Rust", "year": 2015, "safe": true });
+    println!("{}", built["language"].as_str().unwrap());
 
     // ভুল JSON-এ পরিষ্কার এরর
     let bad: Result<User, _> = serde_json::from_str(r#"{"userName": "x", "age": 300}"#);
-    println!("এরর: {}", bad.unwrap_err());
+    println!("error: {}", bad.unwrap_err());
     Ok(())
 }

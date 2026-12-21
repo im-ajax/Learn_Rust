@@ -41,14 +41,14 @@ impl Rectangle {
 
 fn main() {
     let mut rect = Rectangle::new(3, 4);
-    println!("ক্ষেত্রফল {}", rect.area());
-    println!("একই: {}", Rectangle::area(&rect)); // method আসলে এটাই
+    println!("area {}", rect.area());
+    println!("same: {}", Rectangle::area(&rect)); // method আসলে এটাই
 
     rect.scale(2);
-    println!("বড় করার পর {:?}", rect);
+    println!("after growing {:?}", rect);
 
     let small = Rectangle::square(2);
-    println!("ধরে? {}, বর্গ? {}", rect.can_hold(&small), small.is_square());
+    println!("fits? {}, square? {}", rect.can_hold(&small), small.is_square());
 
     let t = rect.into_tuple();
     println!("{:?}", t);

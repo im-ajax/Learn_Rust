@@ -1,13 +1,13 @@
 fn take(s: String) {
-    println!("পেয়েছি: {}", s);
+    println!("got: {}", s);
 } // s এখানে drop হয়
 
 fn make_copy(n: i32) {
-    println!("সংখ্যা: {}", n);
+    println!("number: {}", n);
 } // n Copy ছিল, main-এর মান অক্ষত
 
 fn give() -> String {
-    String::from("নতুন") // মালিকানা কলারের কাছে চলে যায়
+    String::from("new") // মালিকানা কলারের কাছে চলে যায়
 }
 
 fn take_and_give_back(s: String) -> String {
@@ -20,16 +20,16 @@ fn calculate_length(s: String) -> (String, usize) {
 }
 
 fn main() {
-    let a = String::from("হ্যালো");
+    let a = String::from("hello");
     take(a);
     // println!("{}", a); // এরর: a moved
 
     let x = 5;
     make_copy(x);
-    println!("x এখনো আছে: {}", x);
+    println!("x is still here: {}", x);
 
     let b = give();
     let c = take_and_give_back(b);
     let (c, len) = calculate_length(c);
-    println!("'{}' এর দৈর্ঘ্য {} বাইট", c, len);
+    println!("'{}' is {} bytes long", c, len);
 }

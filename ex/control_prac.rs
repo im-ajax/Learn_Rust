@@ -10,6 +10,6 @@ fn is_leap(year: u32) -> bool {
 
 fn main() {
     for y in [2000, 1900, 2024, 2026] {
-        println!("{} লিপ ইয়ার? {}", y, is_leap(y));
+        println!("{} leap year? {}", y, is_leap(y));
     }
 }

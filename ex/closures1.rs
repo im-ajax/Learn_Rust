@@ -11,11 +11,11 @@ fn main() {
     println!("{}", add_bonus(5));
 
     // ১. শুধু পড়া (&T) → Fn
-    let name = String::from("রিয়া");
-    let greet = || println!("হাই {}", name);
+    let name = String::from("Riya");
+    let greet = || println!("hi {}", name);
     greet();
     greet();
-    println!("name এখনো আমার: {}", name);
+    println!("name is still mine: {}", name);
 
     // ২. বদলানো (&mut T) → FnMut
     let mut count = 0;
@@ -32,21 +32,21 @@ fn main() {
         drop(data); // data খরচ
         total
     };
-    println!("যোগফল {}", consume());
+    println!("sum {}", consume());
     // consume(); // এরর: FnOnce একবারই ডাকা যায়
     // println!("{:?}", data); // এরর: data move হয়ে গেছে
 
     // প্রথম ব্যবহারে টাইপ ঠিক হয়ে যায়
     let same = |x| x;
-    let s = same(String::from("প্রথমে String"));
+    let s = same(String::from("a String first"));
     // let n = same(5); // এরর: expected String, found integer
     println!("{}", s);
 
     // disjoint capture: শুধু ব্যবহৃত ফিল্ড ধার নেয়
     struct User { name: String, age: u32 }
-    let mut u = User { name: String::from("জয়"), age: 10 };
-    let show_name = || println!("নাম {}", u.name);
+    let mut u = User { name: String::from("Joy"), age: 10 };
+    let show_name = || println!("name {}", u.name);
     u.age += 1; // বৈধ! closure শুধু u.name ধার নিয়েছে
     show_name();
-    println!("বয়স {}", u.age);
+    println!("age {}", u.age);
 }

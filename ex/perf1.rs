@@ -45,14 +45,14 @@ fn main() {
     let d = time("data.iter().map().sum()", || data.iter().map(|x| x * 2).sum());
 
     // ৩. লুপে String বানানো বনাম বাফার পুনর্ব্যবহার
-    let e = time("format! প্রতিবার নতুন String", || {
+    let e = time("format! a new String every time", || {
         let mut total = 0;
         for i in 0..100_000 {
             total += format!("{}", i).len();
         }
         total as u64
     });
-    let f = time("একটি বাফার, clear() + write!", || {
+    let f = time("one buffer, clear() + write!", || {
         use std::fmt::Write;
         let mut buf = String::with_capacity(16);
         let mut total = 0;
@@ -65,14 +65,14 @@ fn main() {
     });
 
     // ৪. HashMap বনাম Vec ছোট key-তে
-    let g = time("HashMap<u8, u64> গণনা", || {
+    let g = time("HashMap<u8, u64> counting", || {
         let mut m: HashMap<u8, u64> = HashMap::new();
         for i in 0..n {
             *m.entry((i % 256) as u8).or_insert(0) += 1;
         }
         m.len() as u64
     });
-    let h = time("[u64; 256] গণনা", || {
+    let h = time("[u64; 256] counting", || {
         let mut m = [0u64; 256];
         for i in 0..n {
             m[(i % 256) as usize] += 1;
@@ -80,6 +80,6 @@ fn main() {
         m.iter().filter(|&&c| c > 0).count() as u64
     });
 
-    println!("ফলাফল একই? {} {} {} {}", a == b, c == d, e == f, g == h);
-    println!("(সময় মেশিনভেদে আলাদা হবে; অনুপাতটাই আসল শিক্ষা)");
+    println!("same results? {} {} {} {}", a == b, c == d, e == f, g == h);
+    println!("(times vary by machine; the ratio is the real lesson)");
 }

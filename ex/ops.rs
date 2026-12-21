@@ -10,7 +10,7 @@ fn main() {
     let age = 15;
     let has_ticket = true;
     let can_enter = age >= 12 && has_ticket;
-    println!("ঢুকতে পারবে? {}", can_enter);
+    println!("can enter? {}", can_enter);
     println!("{}", !can_enter || age > 100);
 
     // ব্লক একটি expression: শেষ লাইনের মান দেয়
@@ -19,7 +19,7 @@ fn main() {
         let h = 5;
         w * h                          // ; নেই = এটাই মান
     };
-    println!("ক্ষেত্রফল: {}", area);
+    println!("area: {}", area);
 
     // ; দিলে মান হারায়, ফল হয় ()
     let nothing = {

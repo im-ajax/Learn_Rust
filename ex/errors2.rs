@@ -12,9 +12,9 @@ enum AppError {
 impl fmt::Display for AppError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
-            AppError::Empty => write!(f, "খালি ইনপুট"),
-            AppError::BadNumber(e) => write!(f, "সংখ্যা নয়: {}", e),
-            AppError::TooBig(n) => write!(f, "{} অনেক বড় (সর্বোচ্চ ১০০০)", n),
+            AppError::Empty => write!(f, "empty input"),
+            AppError::BadNumber(e) => write!(f, "not a number: {}", e),
+            AppError::TooBig(n) => write!(f, "{} is too big (max 1000)", n),
         }
     }
 }
@@ -52,13 +52,13 @@ fn main() {
     for inp in ["42", "", "abc", "5000"] {
         match parse_score(inp) {
             Ok(n) => println!("'{}' → {}", inp, n),
-            Err(e) => println!("'{}' → এরর: {}", inp, e),
+            Err(e) => println!("'{}' → error: {}", inp, e),
         }
     }
     for list in [["10", "20", "30"], ["10", "x", "30"]] {
         match total(&list) {
-            Ok(n) => println!("মোট {}", n),
-            Err(e) => println!("মোট হিসাব থামল: {}", e),
+            Ok(n) => println!("total {}", n),
+            Err(e) => println!("total stopped: {}", e),
         }
     }
 }

@@ -56,7 +56,7 @@ fn main() {
     }
     let mut sorted = Vec::new();
     t.inorder(&mut sorted);
-    println!("সাজানো: {:?}", sorted);
-    println!("৪০ আছে? {}, ৪৫ আছে? {}", t.contains(40), t.contains(45));
-    println!("গভীরতা: {}", t.depth());
+    println!("sorted: {:?}", sorted);
+    println!("has 40? {}, has 45? {}", t.contains(40), t.contains(45));
+    println!("depth: {}", t.depth());
 }

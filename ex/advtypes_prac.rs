@@ -35,6 +35,6 @@ const TRI: [u32; 10] = triangles::<10>();
 fn main() {
     let l = Light::new().go().slow().stop().go().slow().stop();
     // Light::new().slow(); // এরর: লাল থেকে সরাসরি হলুদ নয়
-    println!("চক্র: {}", l.cycles);
-    println!("ত্রিভুজ সংখ্যা (কম্পাইল টাইমে): {:?}", TRI);
+    println!("cycles: {}", l.cycles);
+    println!("triangular numbers (at compile time): {:?}", TRI);
 }

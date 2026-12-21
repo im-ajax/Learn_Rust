@@ -45,7 +45,7 @@ fn show(e: &Expr) -> String {
 fn main() {
     let list = Cons(1, Box::new(Cons(2, Box::new(Cons(3, Box::new(Nil))))));
     println!("{:?}", list);
-    println!("যোগফল {}", list.sum());
+    println!("sum {}", list.sum());
 
     use Expr::*;
     let e = Mul(Box::new(Add(Box::new(Num(2.0)), Box::new(Num(3.0)))), Box::new(Neg(Box::new(Num(4.0)))));
@@ -54,5 +54,5 @@ fn main() {
     // বড় ডেটা Box-এ: move হলে শুধু ৮ বাইট সরে
     let big = Box::new([0u8; 1_000_000]);
     let moved = big; // ১০ লাখ বাইট কপি হয় না
-    println!("Heap-এ {} বাইট, Stack-এ Box মাত্র {} বাইট", moved.len(), std::mem::size_of_val(&moved));
+    println!("{} bytes on the heap, the Box on the stack is only {} bytes", moved.len(), std::mem::size_of_val(&moved));
 }

@@ -1,0 +1,9 @@
+cargo run        # server started: listening on http://127.0.0.1:3000
+
+# in another terminal:
+curl http://127.0.0.1:3000/
+curl -X POST http://127.0.0.1:3000/todos \
+     -H 'content-type: application/json' \
+     -d '{"text": "buy milk"}'
+curl http://127.0.0.1:3000/todos
+curl -i http://127.0.0.1:3000/todos/99      # -i: shows the status code (404)

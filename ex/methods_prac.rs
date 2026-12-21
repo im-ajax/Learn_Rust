@@ -21,17 +21,17 @@ impl BankAccount {
         self.balance
     }
     fn close(self) -> u64 {
-        println!("{} এর অ্যাকাউন্ট বন্ধ", self.owner);
+        println!("{}'s account closed", self.owner);
         self.balance
     }
 }
 
 fn main() {
-    let mut acc = BankAccount::new("করিম");
+    let mut acc = BankAccount::new("Karim");
     acc.deposit(1000);
-    println!("তোলা গেল? {}", acc.withdraw(300));
-    println!("তোলা গেল? {}", acc.withdraw(5000));
-    println!("বাকি: {}", acc.balance());
+    println!("withdrawn? {}", acc.withdraw(300));
+    println!("withdrawn? {}", acc.withdraw(5000));
+    println!("left: {}", acc.balance());
     let rest = acc.close();
-    println!("ফেরত: {}", rest);
+    println!("returned: {}", rest);
 }

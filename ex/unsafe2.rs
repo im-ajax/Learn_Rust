@@ -17,20 +17,20 @@ pub extern "C" fn rust_add(a: c_int, b: c_int) -> c_int {
 
 // নিরাপদ wrapper: বাকি কোডকে আর unsafe ভাবতে হয় না
 fn c_strlen(s: &str) -> usize {
-    let c = CString::new(s).expect("মাঝে \\0 থাকা চলবে না");
+    let c = CString::new(s).expect("must not contain \\0");
     // SAFETY: c একটি বৈধ, null-terminated C স্ট্রিং, আর কলের সময় বেঁচে আছে
     unsafe { strlen(c.as_ptr()) }
 }
 
 fn main() {
     println!("C abs(-42) = {}", unsafe { abs(-42) });
-    println!("C strlen(\"রাস্ট\") = {} বাইট", c_strlen("রাস্ট"));
+    println!("C strlen of a Bengali word = {} bytes", c_strlen("রাস্ট")); // ৫টি বাংলা অক্ষর = ১৫ বাইট
     let num = CString::new("123abc").unwrap();
     println!("C atoi = {}", unsafe { atoi(num.as_ptr()) });
     let _r = rand(); // safe fn — unsafe ব্লক লাগে না
     println!("rust_add (C ABI) = {}", rust_add(2, 3));
 
     // C স্ট্রিং থেকে রাস্ট স্ট্রিং
-    let raw: &CStr = c"হ্যালো C"; // C-string literal (1.77+)
+    let raw: &CStr = c"hello C"; // C-string literal (1.77+)
     println!("{}", raw.to_str().unwrap());
 }

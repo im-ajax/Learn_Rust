@@ -1,0 +1,32 @@
+# my_derive/Cargo.toml
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"
+
+// my_derive/src/lib.rs
+use proc_macro::TokenStream;
+use quote::quote;
+use syn::{parse_macro_input, DeriveInput};
+
+#[proc_macro_derive(Hello)]
+pub fn derive_hello(input: TokenStream) -> TokenStream {
+    let ast = parse_macro_input!(input as DeriveInput); // tokens → syntax tree
+    let name = &ast.ident;                              // the struct's name
+    quote! {                                            // generate new code
+        impl #name {
+            pub fn hello() {
+                println!("hello, I am {}!", stringify!(#name));
+            }
+        }
+    }
+    .into()
+}
+
+// usage (in another crate):
+// #[derive(my_derive::Hello)]
+// struct Robot;
+// Robot::hello();   // → hello, I am Robot!

@@ -1,0 +1,15 @@
+cargo new todo
+cd todo
+cargo add clap --features derive
+cargo add serde --features derive
+cargo add serde_json anyhow thiserror
+
+# run (everything after -- goes to our program as arguments):
+cargo run -- add "learn Rust" --priority high
+cargo run -- list
+cargo run -- done 1
+cargo run -- --help
+
+# finally, install it as a real program:
+cargo install --path .
+todo list

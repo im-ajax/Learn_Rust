@@ -25,8 +25,8 @@ fn main() {
 
     // স্কোপ শেষে drop: ক্রম উল্টো
     {
-        let _inner = String::from("ভেতরের");
-        println!("ভেতরের ব্লক চলছে");
+        let _inner = String::from("inner");
+        println!("inner block running");
     } // এখানে _inner drop হলো
-    println!("ব্লক শেষ");
+    println!("block ended");
 }

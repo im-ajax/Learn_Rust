@@ -15,17 +15,17 @@ fn main() {
         }
     });
 
-    println!("অংশ: {:?}", results);
-    println!("মোট: {}", results.iter().sum::<u64>());
-    println!("যাচাই: {}", data.iter().sum::<u64>());
-    println!("data এখনো আমার কাছে: {} টি", data.len());
+    println!("parts: {:?}", results);
+    println!("total: {}", results.iter().sum::<u64>());
+    println!("check: {}", data.iter().sum::<u64>());
+    println!("data is still mine: {} items", data.len());
 
     // scope থেকে মান ফেরত, আর একই ডেটা দুজন পড়ছে
-    let words = vec!["আম", "জাম", "কাঁঠাল", "লিচু"];
+    let words = vec!["mango", "berry", "jackfruit", "lychee"];
     let (longest, total_chars) = thread::scope(|s| {
         let a = s.spawn(|| words.iter().max_by_key(|w| w.chars().count()).copied());
         let b = s.spawn(|| words.iter().map(|w| w.chars().count()).sum::<usize>());
         (a.join().unwrap(), b.join().unwrap())
     });
-    println!("সবচেয়ে লম্বা: {}, মোট অক্ষর: {}", longest.unwrap_or("-"), total_chars);
+    println!("longest: {}, total letters: {}", longest.unwrap_or("-"), total_chars);
 }

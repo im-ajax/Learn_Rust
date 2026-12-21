@@ -43,7 +43,7 @@ struct Even(u32);
 impl TryFrom<u32> for Even {
     type Error = String;
     fn try_from(n: u32) -> Result<Self, Self::Error> {
-        if n % 2 == 0 { Ok(Even(n)) } else { Err(format!("{} বিজোড়", n)) }
+        if n % 2 == 0 { Ok(Even(n)) } else { Err(format!("{} is odd", n)) }
     }
 }
 
@@ -73,7 +73,7 @@ fn main() {
 
     let f: Fahrenheit = Celsius(100.0).into(); // From লিখলে Into ফ্রি
     println!("{:?} {:.1}°F", f, Fahrenheit::from(Celsius(37.0)).0);
-    let s: String = "স্ট্রিং".into();
+    let s: String = "string".into();
     let n: i64 = 5i32.into();
     println!("{} {}", s, n);
 
@@ -81,17 +81,17 @@ fn main() {
     let small: Result<u8, _> = u8::try_from(300i32);
     println!("{:?}", small.is_err());
 
-    let w = Week(["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহস্পতি", "শুক্র", "শনি"]);
+    let w = Week(["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
     println!("{} {}", &w[1], &w[9]);
 
-    println!("Drop শুরু:");
+    println!("Drop starts:");
     let _x = Noisy("x");
     {
-        let _inner = Noisy("ভেতরের");
-        println!("  ভেতরের স্কোপ শেষ হচ্ছে");
+        let _inner = Noisy("inner");
+        println!("  inner scope ending");
     }
     let y = Noisy("y");
     drop(y); // আগেই ফেলে দাও
     let _z = Noisy("z");
-    println!("main শেষ হচ্ছে");
+    println!("main is ending");
 } // উল্টো ক্রমে: z, তারপর x

@@ -27,7 +27,7 @@ impl Rectangle {
 
 pub fn divide(a: i32, b: i32) -> i32 {
     if b == 0 {
-        panic!("শূন্য দিয়ে ভাগ");
+        panic!("division by zero");
     }
     a / b
 }
@@ -49,7 +49,7 @@ mod tests {
     #[test]
     fn area_of_square() {
         let r = Rectangle::new(4, 4);
-        assert_eq!(r.area(), 16, "বর্গের ক্ষেত্রফল ভুল");
+        assert_eq!(r.area(), 16, "wrong area for the square");
     }
 
     #[test]
@@ -61,7 +61,7 @@ mod tests {
     }
 
     #[test]
-    #[should_panic(expected = "শূন্য")]
+    #[should_panic(expected = "zero")]
     fn divide_by_zero_panics() {
         divide(1, 0);
     }
@@ -73,8 +73,8 @@ mod tests {
 
     #[test]
     fn with_result() -> Result<(), String> {
-        let n: i32 = "7".parse().map_err(|_| "parse ব্যর্থ".to_string())?;
-        if add(n, 1) == 8 { Ok(()) } else { Err("ভুল যোগফল".into()) }
+        let n: i32 = "7".parse().map_err(|_| "parse failed".to_string())?;
+        if add(n, 1) == 8 { Ok(()) } else { Err("wrong sum".into()) }
     }
 
     #[test]

@@ -14,7 +14,7 @@ fn double_all(v: &mut Vec<i32>) {
 
 fn main() {
     let mut msg = String::from("Learning Rust is fun");
-    println!("স্বরবর্ণ: {}", count_vowels(&msg));
+    println!("vowels: {}", count_vowels(&msg));
     add_exclamation(&mut msg);
     println!("{}", msg);
 

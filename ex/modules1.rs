@@ -33,11 +33,11 @@ use shop::cart; // লম্বা পথ ছোট করা
 use shop::Item;
 
 fn main() {
-    let items = vec![Item::new("কলম", 100), cart::Item::new("খাতা", 60)];
+    let items = vec![Item::new("pen", 100), cart::Item::new("notebook", 60)];
     for i in &items {
-        println!("{}: {} টাকা", i.name, i.price_with_vat());
+        println!("{}: {} taka", i.name, i.price_with_vat());
     }
-    println!("মোট: {}", cart::total(&items));
+    println!("total: {}", cart::total(&items));
     // println!("{}", items[0].price);      // এরর: field `price` is private
     // shop::tax::add_vat(5);               // এরর: module `tax` is private
 }

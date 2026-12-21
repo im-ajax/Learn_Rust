@@ -32,6 +32,6 @@ impl Vowels for str {
 fn main() {
     let trip = Kilometers(10.0) + Kilometers::from(Miles(5.0));
     // let bad = Kilometers(1.0) + Miles(1.0); // এরর: ভিন্ন একক
-    println!("মোট {:.2} কিমি = {:.2} মাইল", trip.0, Miles::from(trip).0);
-    println!("স্বরবর্ণ: {}", "Rust is fast and safe".count_vowels());
+    println!("total {:.2} km = {:.2} miles", trip.0, Miles::from(trip).0);
+    println!("vowels: {}", "Rust is fast and safe".count_vowels());
 }

@@ -50,10 +50,10 @@ CH.push({
     println!("{}", s);
 }
 fn give() -> String {
-    String::from("নতুন")
+    String::from("new")
 }
 fn main() {
-    let a = String::from("হ্যালো");
+    let a = String::from("hello");
     take(a);
     let b = give();
 }`, frames: [

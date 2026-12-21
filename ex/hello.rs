@@ -1,5 +1,5 @@
 fn main() {
     // এটি একটি কমেন্ট: কম্পাইলার এটা উপেক্ষা করে
     println!("Hello, world!");
-    println!("আমার প্রথম রাস্ট প্রোগ্রাম 🦀");
+    println!("My first Rust program 🦀");
 }

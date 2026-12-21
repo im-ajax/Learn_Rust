@@ -15,7 +15,7 @@ impl Money {
 
 impl fmt::Display for Money {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}.{:02} টাকা", self.taka, self.paisa)
+        write!(f, "{}.{:02} taka", self.taka, self.paisa)
     }
 }
 
@@ -45,5 +45,5 @@ fn main() {
             big = m;
         }
     }
-    println!("সবচেয়ে বড়: {}", big);
+    println!("largest: {}", big);
 }

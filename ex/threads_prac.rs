@@ -30,6 +30,6 @@ fn main() {
         handles.into_iter().map(|h| h.join().unwrap()).collect()
     });
     let single = (1..=N).filter(|&n| is_prime(n)).count();
-    println!("থ্রেড অনুযায়ী: {:?}", counts);
-    println!("মোট {} | একক থ্রেডে {} | মিলেছে? {}", counts.iter().sum::<usize>(), single, counts.iter().sum::<usize>() == single);
+    println!("per thread: {:?}", counts);
+    println!("total {} | single thread {} | match? {}", counts.iter().sum::<usize>(), single, counts.iter().sum::<usize>() == single);
 }

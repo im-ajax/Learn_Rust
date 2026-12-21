@@ -18,7 +18,7 @@ fn main() {
     let mut c = make_counter();
     println!("{} {} {}", c(), c(), c());
     let mut c2 = make_counter(); // আলাদা অবস্থা
-    println!("নতুন কাউন্টার: {}", c2());
+    println!("new counter: {}", c2());
 
     println!("{}", apply_n(|x| x * 2, 5, 1)); // 32
 

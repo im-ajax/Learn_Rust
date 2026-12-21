@@ -29,17 +29,17 @@ fn main() {
     nums.push(1);
     nums.push(2);
     nums.push(3);
-    println!("উপরে {:?}, মোট {}", nums.peek(), nums.len());
+    println!("top {:?}, total {}", nums.peek(), nums.len());
     while let Some(x) = nums.pop() {
         print!("{} ", x);
     }
-    println!("| খালি? {}", nums.is_empty());
+    println!("| empty? {}", nums.is_empty());
 
     let mut words: Stack<String> = Stack::new();
-    words.push(String::from("প্রথম"));
-    words.push(String::from("দ্বিতীয়"));
+    words.push(String::from("first"));
+    words.push(String::from("second"));
     if let Some(w) = words.pop() {
-        println!("তোলা হলো: {}", w);
+        println!("popped: {}", w);
     }
-    println!("বাকি {}", words.len());
+    println!("{} left", words.len());
 }

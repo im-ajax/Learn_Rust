@@ -11,14 +11,14 @@ fn main() -> Result<(), Box<dyn Error>> {
     fs::write("/tmp/num.txt", "21")?;
     println!("{}", read_number("/tmp/num.txt")?);
 
-    match read_number("/tmp/নেই.txt") {
+    match read_number("/tmp/missing.txt") {
         Ok(n) => println!("{}", n),
-        Err(e) => println!("সমস্যা: {}", e),
+        Err(e) => println!("problem: {}", e),
     }
 
-    fs::write("/tmp/bad.txt", "একুশ")?;
+    fs::write("/tmp/bad.txt", "twenty-one")?;
     if let Err(e) = read_number("/tmp/bad.txt") {
-        println!("সমস্যা: {}", e);
+        println!("problem: {}", e);
     }
     Ok(()) // সব ঠিক থাকলে main Ok দেয়
 }

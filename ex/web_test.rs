@@ -59,12 +59,12 @@ async fn send(app: &Router, method: &str, uri: &str, body: &str) -> (StatusCode,
 async fn main() {
     let app = app(Arc::new(Mutex::new(Vec::new())));
     for (m, uri, body) in [
-        ("POST", "/todos", r#"{"text":"দুধ কিনব"}"#),
-        ("POST", "/todos", r#"{"text":"রাস্ট শিখব"}"#),
+        ("POST", "/todos", r#"{"text":"buy milk"}"#),
+        ("POST", "/todos", r#"{"text":"learn Rust"}"#),
         ("GET", "/todos", ""),
         ("GET", "/todos/2", ""),
         ("GET", "/todos/9", ""),
-        ("POST", "/todos", r#"{"txt":"ভুল ফিল্ড"}"#),
+        ("POST", "/todos", r#"{"txt":"wrong field"}"#),
     ] {
         let (status, text) = send(&app, m, uri, body).await;
         println!("{} {:<9} → {} {}", m, uri, status.as_u16(), text);

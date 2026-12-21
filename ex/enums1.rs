@@ -27,23 +27,23 @@ enum Message {
 impl Message {
     fn describe(&self) -> String {
         match self {
-            Message::Quit => String::from("বন্ধ করো"),
-            Message::Move { x, y } => format!("({x}, {y}) তে যাও"),
-            Message::Write(text) => format!("লেখো: {text}"),
-            Message::Color(r, g, b) => format!("রং #{r:02x}{g:02x}{b:02x}"),
+            Message::Quit => String::from("turn it off"),
+            Message::Move { x, y } => format!("move to ({x}, {y})"),
+            Message::Write(text) => format!("write: {text}"),
+            Message::Color(r, g, b) => format!("colour #{r:02x}{g:02x}{b:02x}"),
         }
     }
 }
 
 fn main() {
     for l in [Light::Red, Light::Yellow, Light::Green] {
-        println!("{:?} থাকে {} সেকেন্ড", l, l.seconds());
+        println!("{:?} stays {} seconds", l, l.seconds());
     }
 
     let msgs = [
         Message::Quit,
         Message::Move { x: 3, y: -1 },
-        Message::Write(String::from("হ্যালো")),
+        Message::Write(String::from("hello")),
         Message::Color(255, 128, 0),
     ];
     for m in &msgs {

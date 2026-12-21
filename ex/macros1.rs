@@ -1,7 +1,7 @@
 // ১. সবচেয়ে সরল: কোনো ইনপুট নেই
 macro_rules! hello {
     () => {
-        println!("হ্যালো ম্যাক্রো!")
+        println!("hello macro!")
     };
 }
 
@@ -41,7 +41,7 @@ make_getter!(lucky, 7);
 // ৫. ty দিয়ে টাইপ, আর stringify!
 macro_rules! show_size {
     ($($t:ty),+) => {
-        $( println!("{:>8} = {} বাইট", stringify!($t), std::mem::size_of::<$t>()); )+
+        $( println!("{:>8} = {} bytes", stringify!($t), std::mem::size_of::<$t>()); )+
     };
 }
 
@@ -68,14 +68,14 @@ fn main() {
     show_size!(u8, i64, String, Option<Box<i32>>);
     println!("sum = {}", sum!(1, 2, 3, 4, 5));
     let x = 100;
-    println!("double_it!(x + 1) = {}, বাইরের x = {}", double_it!(x + 1), x);
+    println!("double_it!(x + 1) = {}, outer x = {}", double_it!(x + 1), x);
     // কিছু std ম্যাক্রো
     println!("{} {}:{}", file!().ends_with(".rs"), line!(), column!());
-    let name = "রাস্ট";
+    let name = "Rust";
     println!("{}", format!("{name:-^12}"));
-    assert!(v.len() == 3, "দৈর্ঘ্য ভুল: {}", v.len());
+    assert!(v.len() == 3, "wrong length: {}", v.len());
     debug_assert_eq!(sum!(2, 2), 4);
-    let _todo = || -> i32 { todo!("পরে লিখব") }; // ডাকলে panic
+    let _todo = || -> i32 { todo!("write later") }; // ডাকলে panic
     let _never = || -> i32 { unreachable!() };
     println!("{}", matches!(v.first(), Some(&n) if n > 5));
 }

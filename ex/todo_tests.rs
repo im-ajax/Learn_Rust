@@ -58,17 +58,17 @@ mod tests {
 
     fn sample() -> TodoList {
         let mut l = TodoList::default();
-        l.add("দুধ", Priority::Low).unwrap();
-        l.add("রাস্ট", Priority::High).unwrap();
-        l.add("খেলা", Priority::Medium).unwrap();
+        l.add("milk", Priority::Low).unwrap();
+        l.add("Rust", Priority::High).unwrap();
+        l.add("play", Priority::Medium).unwrap();
         l
     }
 
     #[test]
     fn ids_increase() {
         let mut l = TodoList::default();
-        assert_eq!(l.add("ক", Priority::Low), Ok(1));
-        assert_eq!(l.add("খ", Priority::Low), Ok(2));
+        assert_eq!(l.add("k", Priority::Low), Ok(1));
+        assert_eq!(l.add("kh", Priority::Low), Ok(2));
     }
 
     #[test]
@@ -81,7 +81,7 @@ mod tests {
     fn sorted_by_priority() {
         let l = sample();
         let names: Vec<&str> = l.sorted(false).iter().map(|t| t.text.as_str()).collect();
-        assert_eq!(names, ["রাস্ট", "খেলা", "দুধ"]);
+        assert_eq!(names, ["Rust", "play", "milk"]);
     }
 
     #[test]

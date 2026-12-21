@@ -33,6 +33,6 @@ fn main() {
 
     // বাংলা: অক্ষরের সীমানা মেনে
     let bn = "বাংলা";
-    println!("{} বাইট, প্রথম অক্ষর: {}", bn.len(), &bn[0..3]);
+    println!("{} bytes, first letter: {}", bn.len(), &bn[0..3]);
     println!("{:?}", bn.get(0..1)); // None: অক্ষরের মাঝে কাটা যায় না
 }

@@ -37,41 +37,41 @@ struct Account {
 }
 
 fn main() {
-    let p = Page { title: String::from("হোম"), views: Cell::new(0) };
+    let p = Page { title: String::from("home"), views: Cell::new(0) };
     p.visit();
     p.visit();
     p.visit();
-    println!("{} পেজ দেখা হয়েছে {} বার", p.title, p.views.get());
+    println!("page {} viewed {} times", p.title, p.views.get());
 
     let logger = MemLogger { lines: RefCell::new(vec![]) };
-    logger.log("শুরু");
-    logger.log("শেষ");
-    println!("লগ: {}", logger.lines.borrow().join(" → "));
+    logger.log("start");
+    logger.log("done");
+    println!("log: {}", logger.lines.borrow().join(" → "));
 
     // Rc<RefCell<T>>: একাধিক মালিক, আর সবাই বদলাতে পারে
-    let shared = Rc::new(RefCell::new(Account { owner: String::from("মিতা"), balance: 100 }));
+    let shared = Rc::new(RefCell::new(Account { owner: String::from("Mita"), balance: 100 }));
     let mom = Rc::clone(&shared);
     let dad = Rc::clone(&shared);
     mom.borrow_mut().balance += 50;
     dad.borrow_mut().balance += 20;
     {
         let acc = shared.borrow();
-        println!("{}-এর ব্যালেন্স: {}", acc.owner, acc.balance);
+        println!("{}'s balance: {}", acc.owner, acc.balance);
     } // acc guard এখানে ফেরত যায়
 
     // রানটাইম নিয়ম ভাঙলে কী হয়? আগে try_ দিয়ে নিরাপদে দেখি
     let cell = RefCell::new(5);
     let r1 = cell.borrow();
     let r2 = cell.borrow(); // অনেকজন পড়তে পারে ✓
-    println!("দুজন পড়ছে: {} {}", r1, r2);
+    println!("two readers: {} {}", r1, r2);
     match cell.try_borrow_mut() {
-        Ok(_) => println!("লেখা গেল"),
-        Err(e) => println!("লেখা গেল না: {}", e),
+        Ok(_) => println!("write succeeded"),
+        Err(e) => println!("could not write: {}", e),
     }
     drop(r1);
     drop(r2);
     *cell.borrow_mut() += 1; // এখন ঠিক আছে
-    println!("নতুন মান {}", cell.borrow());
+    println!("new value {}", cell.borrow());
 
     // এটা panic করবে: already borrowed
     let result = std::panic::catch_unwind(|| {
@@ -79,5 +79,5 @@ fn main() {
         let _reader = c.borrow();
         c.borrow_mut().push(2); // 💥
     });
-    println!("panic হয়েছিল? {}", result.is_err());
+    println!("did it panic? {}", result.is_err());
 }

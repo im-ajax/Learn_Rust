@@ -1,0 +1,30 @@
+#[derive(Debug, Clone, Copy)]
+struct Point(i32, i32);           // tuple struct: unnamed fields
+
+#[derive(Debug)]
+struct Meters(f64);               // newtype: wrap a value in a new type
+
+#[derive(Debug)]
+struct Feet(f64);
+
+#[derive(Debug)]
+struct AlwaysEqual;               // unit struct: no fields
+
+fn to_meters(f: Feet) -> Meters {
+    Meters(f.0 * 0.3048)
+}
+
+fn main() {
+    let p = Point(3, -4);
+    println!("x = {}, y = {}", p.0, p.1);
+    let Point(x, y) = p;          // destructuring
+    println!("{} {}", x, y);
+
+    let height = Feet(6.0);
+    let m = to_meters(height);
+    println!("{:?} → {:.3} meters", Feet(6.0), m.0);
+    // let wrong: Meters = Feet(3.0); // error: mismatched types: wrong unit caught!
+
+    let marker = AlwaysEqual;
+    println!("{:?}, size {} bytes", marker, std::mem::size_of::<AlwaysEqual>());
+}

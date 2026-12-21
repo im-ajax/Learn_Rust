@@ -38,15 +38,15 @@ trait Wizard {
 }
 struct Human;
 impl Pilot for Human {
-    fn fly(&self) -> &str { "ক্যাপ্টেন বলছি ✈" }
-    fn title() -> String { String::from("পাইলট") }
+    fn fly(&self) -> &str { "This is your captain speaking ✈" }
+    fn title() -> String { String::from("pilot") }
 }
 impl Wizard for Human {
-    fn fly(&self) -> &str { "উড়ন্ত ঝাড়ু! 🧹" }
+    fn fly(&self) -> &str { "Flying broom! 🧹" }
 }
 impl Human {
-    fn fly(&self) -> &str { "*হাত নাড়ছে*" }
-    fn title() -> String { String::from("মানুষ") }
+    fn fly(&self) -> &str { "*waving arms*" }
+    fn title() -> String { String::from("human") }
 }
 
 // supertrait: OutlinePrint পারতে হলে Display পারতে হবে
@@ -66,7 +66,7 @@ impl fmt::Display for Point {
 impl OutlinePrint for Point {}
 
 fn main() {
-    println!("টাইল: {}", Tile(3, 4).area());
+    println!("tile: {}", Tile(3, 4).area());
     println!("{:?}", Millimeters(500) + Meters(2));
 
     let h = Human;

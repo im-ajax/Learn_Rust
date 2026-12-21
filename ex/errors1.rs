@@ -1,6 +1,6 @@
 fn divide(a: f64, b: f64) -> Result<f64, String> {
     if b == 0.0 {
-        Err(String::from("শূন্য দিয়ে ভাগ করা যায় না"))
+        Err(String::from("cannot divide by zero"))
     } else {
         Ok(a / b)
     }
@@ -9,17 +9,17 @@ fn divide(a: f64, b: f64) -> Result<f64, String> {
 fn main() {
     // ১. match দিয়ে দুই দিকই সামলানো
     match divide(10.0, 4.0) {
-        Ok(v) => println!("ফল: {}", v),
-        Err(e) => println!("এরর: {}", e),
+        Ok(v) => println!("result: {}", v),
+        Err(e) => println!("error: {}", e),
     }
     match divide(1.0, 0.0) {
-        Ok(v) => println!("ফল: {}", v),
-        Err(e) => println!("এরর: {}", e),
+        Ok(v) => println!("result: {}", v),
+        Err(e) => println!("error: {}", e),
     }
 
     // ২. দরকারি মেথড
     let good: Result<i32, _> = "42".parse::<i32>();
-    let bad: Result<i32, _> = "চল্লিশ".parse::<i32>();
+    let bad: Result<i32, _> = "forty".parse::<i32>();
     println!("{:?} | {:?}", good, bad);
     println!("{} {}", good.clone().unwrap_or(0), bad.clone().unwrap_or(0));
     println!("{}", good.is_ok());
@@ -34,6 +34,6 @@ fn main() {
         println!("u8: {}", n);
     }
     if let Err(e) = "300".parse::<u8>() {
-        println!("u8-এ ৩০০ হয় না: {}", e);
+        println!("300 does not fit in u8: {}", e);
     }
 }

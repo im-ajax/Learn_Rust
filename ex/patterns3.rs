@@ -5,21 +5,21 @@ fn parse_age(s: &str) -> Option<u32> {
 fn greet(input: &str) -> String {
     // let-else: না মিললে আগেই বেরিয়ে যাও
     let Some(age) = parse_age(input) else {
-        return String::from("বয়স বুঝিনি");
+        return String::from("could not understand the age");
     };
-    format!("তোমার বয়স {}", age)
+    format!("you are {}", age)
 }
 
 fn main() {
     let config: Option<&str> = Some("dark");
     if let Some(theme) = config {
-        println!("থিম: {}", theme);
+        println!("theme: {}", theme);
     } else {
-        println!("ডিফল্ট থিম");
+        println!("default theme");
     }
 
     println!("{}", greet("12"));
-    println!("{}", greet("বারো"));
+    println!("{}", greet("twelve"));
 
     let mut stack = vec![1, 2, 3];
     while let Some(top) = stack.pop() {

@@ -33,15 +33,15 @@ enum Maybe<T> {
 fn main() {
     println!("{}", largest(&[34, 50, 25, 100, 65]));
     println!("{}", largest(&[1.5, 0.2, 9.9]));
-    println!("{}", largest(&['ক', 'খ', 'অ']));
-    println!("{}", largest(&["আম", "জাম", "কলা"]));
+    println!("{}", largest(&['x', 'b', 'a']));
+    println!("{}", largest(&["mango", "berry", "banana"]));
 
     let p1 = Point { x: 5, y: 10 };
     let p2 = Point { x: 1.5, y: 4.0 };
     // let bad = Point { x: 5, y: 4.0 }; // এরর: x আর y একই টাইপ হতে হবে
     println!("{:?} {:?} | p1.x = {}, p2.y = {}", p1, p2, p1.x, p2.y);
 
-    let pair = Pair { first: "বয়স", second: 12 };
+    let pair = Pair { first: "age", second: 12 };
     println!("{} = {}", pair.first, pair.second);
 
     let a: Maybe<i32> = Maybe::Just(7);

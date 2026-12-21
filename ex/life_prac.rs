@@ -9,14 +9,14 @@ struct Book<'a> {
 
 impl<'a> Book<'a> {
     fn summary(&self) -> String {
-        format!("'{}' — লেখক {}", self.title, self.author)
+        format!("'{}' by {}", self.title, self.author)
     }
 }
 
 fn main() {
-    println!("{}", shorter("আম", "কাঁঠাল"));
-    let t = String::from("পথের পাঁচালী");
-    let a = String::from("বিভূতিভূষণ বন্দ্যোপাধ্যায়");
+    println!("{}", shorter("mango", "jackfruit"));
+    let t = String::from("Pather Panchali");
+    let a = String::from("Bibhutibhushan Bandyopadhyay");
     let b = Book { title: &t, author: &a };
     println!("{}", b.summary());
 }

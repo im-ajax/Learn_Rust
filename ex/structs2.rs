@@ -22,9 +22,9 @@ fn main() {
 
     let height = Feet(6.0);
     let m = to_meters(height);
-    println!("{:?} → {:.3} মিটার", Feet(6.0), m.0);
+    println!("{:?} → {:.3} meters", Feet(6.0), m.0);
     // let wrong: Meters = Feet(3.0); // এরর: mismatched types — ভুল একক ধরা পড়ল!
 
     let marker = AlwaysEqual;
-    println!("{:?}, আকার {} বাইট", marker, std::mem::size_of::<AlwaysEqual>());
+    println!("{:?}, size {} bytes", marker, std::mem::size_of::<AlwaysEqual>());
 }

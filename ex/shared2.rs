@@ -5,8 +5,8 @@ use std::thread;
 // প্রোগ্রাম চলাকালীন একবার তৈরি হওয়া গ্লোবাল
 static CONFIG: OnceLock<String> = OnceLock::new();
 static TABLE: LazyLock<HashMap<&str, u32>> = LazyLock::new(|| {
-    println!("  (TABLE এখন তৈরি হলো — প্রথম ব্যবহারে)");
-    HashMap::from([("এক", 1), ("দুই", 2)])
+    println!("  (TABLE built now, on first use)");
+    HashMap::from([("one", 1), ("two", 2)])
 });
 
 fn main() {
@@ -17,8 +17,8 @@ fn main() {
 
     CONFIG.get_or_init(|| String::from("prod"));
     println!("CONFIG = {}", CONFIG.get().unwrap());
-    println!("TABLE ব্যবহারের আগে");
-    println!("দুই = {}", TABLE["দুই"]);
+    println!("before using TABLE");
+    println!("two = {}", TABLE["two"]);
 
     // Deadlock এড়ানো: সবাই একই ক্রমে লক নেয় (আগে a, তারপর b)
     let a = Arc::new(Mutex::new(100));
@@ -42,19 +42,19 @@ fn main() {
     // সাবধান: একই println!-এ a.lock() দুবার লিখলে নিজেই নিজের সাথে deadlock হয়
     // (format-এর অস্থায়ী guard পুরো লাইন জুড়ে বেঁচে থাকে)। তাই আগে মান তুলে নিই:
     let (va, vb) = (*a.lock().unwrap(), *b.lock().unwrap());
-    println!("a = {}, b = {} (মোট অপরিবর্তিত: {})", va, vb, va + vb);
+    println!("a = {}, b = {} (total unchanged: {})", va, vb, va + vb);
 
     // Poisoning: lock ধরে panic
     let m = Arc::new(Mutex::new(1));
     let m2 = Arc::clone(&m);
     let _ = thread::spawn(move || {
         let _g = m2.lock().unwrap();
-        panic!("lock হাতে নিয়ে পড়ে গেলাম");
+        panic!("fell over while holding the lock");
     })
     .join();
     match m.lock() {
-        Ok(v) => println!("ঠিক আছে {}", v),
-        Err(poisoned) => println!("poisoned! তবু ডেটা উদ্ধার: {}", poisoned.into_inner()),
+        Ok(v) => println!("OK {}", v),
+        Err(poisoned) => println!("poisoned! data recovered anyway: {}", poisoned.into_inner()),
     }
 
     // Condvar: শর্ত পূরণ হওয়া পর্যন্ত ঘুম
@@ -67,7 +67,7 @@ fn main() {
     });
     let (lock, cv) = &*pair;
     let ready = cv.wait_while(lock.lock().unwrap(), |r| !*r).unwrap();
-    println!("Condvar: প্রস্তুত = {}", *ready);
+    println!("Condvar: ready = {}", *ready);
 
     // Barrier: সবাই পৌঁছালে একসাথে এগোও
     let barrier = Arc::new(Barrier::new(3));
@@ -83,5 +83,5 @@ fn main() {
         })
         .collect();
     let done: Vec<i32> = handles.into_iter().map(|h| h.join().unwrap()).collect();
-    println!("Barrier পার হলো: {:?}", done);
+    println!("passed the Barrier: {:?}", done);
 }

@@ -7,7 +7,7 @@ fn main() {
             break counter * 10;
         }
     };
-    println!("loop দিল: {}", result);
+    println!("loop returned: {}", result);
 
     // ২. while
     let mut n = 3;
@@ -15,7 +15,7 @@ fn main() {
         println!("{}...", n);
         n -= 1;
     }
-    println!("উড়ে গেল! 🚀");
+    println!("Liftoff! 🚀");
 
     // ৩. for আর রেঞ্জ
     for i in 1..4 { print!("{} ", i); }        // 1 2 3
@@ -28,7 +28,7 @@ fn main() {
     println!();
 
     // কালেকশনের ওপর
-    let fruits = ["আম", "জাম", "কলা"];
+    let fruits = ["mango", "berry", "banana"];
     for (i, f) in fruits.iter().enumerate() {
         println!("{}. {}", i + 1, f);
     }
@@ -44,7 +44,7 @@ fn main() {
     'outer: for x in 1..=3 {
         for y in 1..=3 {
             if x * y == 4 {
-                println!("পাওয়া গেছে: {} × {} = 4", x, y);
+                println!("found: {} × {} = 4", x, y);
                 break 'outer;
             }
         }

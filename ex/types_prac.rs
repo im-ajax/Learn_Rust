@@ -5,5 +5,5 @@ fn main() {
         total += m as u32; // u8-এ যোগ করলে ২৫৫ ছাড়িয়ে overflow হতো
     }
     let average = total as f64 / marks.len() as f64;
-    println!("মোট: {}, গড়: {:.2}", total, average);
+    println!("total: {}, average: {:.2}", total, average);
 }

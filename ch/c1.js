@@ -229,7 +229,7 @@ let grade = if marks >= 80 {
    F(6, 'পুরো if একটা মান দিল, যা সরাসরি <code>grade</code>-এ বসল: <b>grade = "A"</b>। খেয়াল করুন শেষে <code>;</code> — কারণ পুরোটা একটা let statement।', [B('g', 180, 90, 200, 60, 'grade = "A"', 'g')])
   ]}},
   {code: 'control.rs', t: 'if-এর নানা রূপ'},
-  {warn: '১. <code>if n { }</code> লেখা যায় না — রাস্ট সংখ্যাকে নিজে থেকে bool বানায় না: <code>expected `bool`, found integer</code>। লিখুন <code>if n != 0</code>।<br>২. if-কে মান হিসেবে ব্যবহার করলে প্রতিটি শাখার মানের টাইপ এক হতে হবে — <code>if x { 5 } else { "পাঁচ" }</code> এরর।<br>৩. মান হিসেবে ব্যবহার করলে <code>else</code> বাধ্যতামূলক, নইলে শর্ত মিথ্যা হলে কী হবে?'},
+  {warn: '১. <code>if n { }</code> লেখা যায় না — রাস্ট সংখ্যাকে নিজে থেকে bool বানায় না: <code>expected `bool`, found integer</code>। লিখুন <code>if n != 0</code>।<br>২. if-কে মান হিসেবে ব্যবহার করলে প্রতিটি শাখার মানের টাইপ এক হতে হবে — <code>if x { 5 } else { "five" }</code> এরর।<br>৩. মান হিসেবে ব্যবহার করলে <code>else</code> বাধ্যতামূলক, নইলে শর্ত মিথ্যা হলে কী হবে?'},
   {tip: 'শর্তের বন্ধনী <code>( )</code> লাগে না: <code>if x &gt; 5 { }</code>। কিন্তু কার্লি ব্রেস <code>{ }</code> সবসময় বাধ্যতামূলক, এক লাইন হলেও।'},
   {deep: '<p>অনেকগুলো <code>else if</code> দেখলে সাধারণত <code>match</code> বেশি পরিষ্কার (অংশ ৩)। <code>if let</code> আর <code>let ... else</code> হলো প্যাটার্ন-মেলানো if — Option/Result-এর সাথে খুব ব্যবহার হয়। কম্পাইলার সাধারণ if-else-কে প্রায়ই branchless কোড (cmov) বানায়, তাই ছোট শর্তে গতির চিন্তা নেই।</p>'}
  ],

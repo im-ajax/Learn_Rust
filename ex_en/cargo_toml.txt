@@ -1,0 +1,15 @@
+[package]
+name = "my_app"          # project name
+version = "0.1.0"        # MAJOR.MINOR.PATCH
+edition = "2024"         # which Rust edition's rules to follow
+
+[dependencies]
+rand = "0.8"             # `cargo add rand` adds this line for you
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+criterion = "0.5"        # only needed for benchmarks
+
+[profile.release]
+opt-level = 3            # maximum optimization (default)
+lto = true               # optimize across the whole program (smaller, faster binary)

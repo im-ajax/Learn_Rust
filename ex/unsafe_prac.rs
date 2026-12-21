@@ -18,12 +18,12 @@ unsafe fn my_split_at_mut(v: &mut [i32], mid: usize) -> (&mut [i32], &mut [i32])
 fn main() {
     let mut v = vec![1, 2, 3, 4, 5, 6];
     swap_halves(&mut v);
-    println!("নিরাপদ: {:?}", v);
+    println!("safe: {:?}", v);
 
     let mut w = vec![1, 2, 3, 4, 5, 6];
     let mid = w.len() / 2;
     // SAFETY: mid = len/2 <= len
     let (a, b) = unsafe { my_split_at_mut(&mut w, mid) };
     a.swap_with_slice(b);
-    println!("unsafe সংস্করণ: {:?}", w);
+    println!("unsafe version: {:?}", w);
 }

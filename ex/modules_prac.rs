@@ -17,7 +17,7 @@ mod library {
 
     pub mod members {
         pub fn greet(name: &str) -> String {
-            format!("স্বাগতম, {}!", super::helper(name))
+            format!("welcome, {}!", super::helper(name))
         }
     }
 
@@ -29,8 +29,8 @@ mod library {
 }
 
 fn main() {
-    let b = library::Book::new("পথের পাঁচালী", 2);
-    println!("{} পাওয়া যাবে? {}", b.title, b.available());
-    println!("{}", library::members::greet("  রিনা "));
-    println!("{}", library::helper("crate-এর ভেতর থেকে চলে"));
+    let b = library::Book::new("Pather Panchali", 2);
+    println!("{} available? {}", b.title, b.available());
+    println!("{}", library::members::greet("  Rina "));
+    println!("{}", library::helper("works from inside the crate"));
 }

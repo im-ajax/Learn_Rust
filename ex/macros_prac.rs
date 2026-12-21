@@ -34,10 +34,10 @@ newtype!(Meters, f64);
 newtype!(Seconds, u32);
 
 fn main() {
-    let m = hashmap! { "ক" => 1, "খ" => 2, "গ" => 3, };
+    let m = hashmap! { "k" => 1, "kh" => 2, "g" => 3, };
     let mut keys: Vec<_> = m.iter().collect();
     keys.sort();
-    println!("{} টি: {}", m.len(), keys.iter().map(|(k, v)| format!("{k}={v}")).collect::<Vec<_>>().join(" "));
+    println!("{} items: {}", m.len(), keys.iter().map(|(k, v)| format!("{k}={v}")).collect::<Vec<_>>().join(" "));
     println!("max = {}", max!(3, 9, 2, 7));
     println!("{} | {}", Meters(3.5), Seconds(60));
 }

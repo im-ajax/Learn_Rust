@@ -39,16 +39,16 @@ fn main() {
     let mut y = 10;                             // পরিবর্তনীয়
     y += x;
     let x = x * 2;                              // shadowing
-    let t: (i32, &str) = (1, "এক");            // tuple
+    let t: (i32, &str) = (1, "one");            // tuple
     let a = [1, 2, 3];                          // array
-    let s: &str = "স্লাইস";                     // &str
-    let mut owned = String::from("মালিকানা");    // String
+    let s: &str = "slice";                     // &str
+    let mut owned = String::from("ownership");    // String
     owned.push('!');
     let r = &owned;                             // ধার (পড়া)
     let len = r.len();
 
     // নিয়ন্ত্রণ
-    let kind = if y > 10 { "বড়" } else { "ছোট" };
+    let kind = if y > 10 { "big" } else { "small" };
     for i in 0..3 { }                           // 0, 1, 2
     let mut n = 0;
     while n < 3 { n += 1; }
@@ -64,8 +64,8 @@ fn main() {
     let mut vec = vec![3, 1, 2];
     vec.sort();
     let mut map = HashMap::new();
-    map.insert("ক", 1);
-    *map.entry("ক").or_insert(0) += 1;
+    map.insert("k", 1);
+    *map.entry("k").or_insert(0) += 1;
 
     // iterator
     let even_sq: Vec<i32> = vec.iter().filter(|&&n| n % 2 == 0).map(|n| n * n).collect();
@@ -77,7 +77,7 @@ fn main() {
     println!(
         "{} {} {} {:?} {} {} {} {} {} {:?} {} {}",
         kind, v, val, even_sq, total, add(2, 3), largest(&[1.5, 9.2, 3.0]),
-        longer("আম", "কাঁঠাল"), apply(|z| z * 10, 4), half("84"),
+        longer("mango", "jackfruit"), apply(|z| z * 10, 4), half("84"),
         Shape::Rect { w: 2.0, h: 3.0 }.area(), Point::new(3.0, 4.0).dist()
     );
 }

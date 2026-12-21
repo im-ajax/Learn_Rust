@@ -10,7 +10,7 @@ fn main() {
     let mut text = String::from("Hello");
 
     let len = calculate_length(&text); // & = ধার দাও
-    println!("'{}' এর দৈর্ঘ্য {}", text, len); // text এখনো আমাদের
+    println!("length of '{}' is {}", text, len); // text এখনো আমাদের
 
     add_world(&mut text);
     println!("{}", text);

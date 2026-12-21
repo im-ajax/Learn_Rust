@@ -42,10 +42,10 @@ fn main() {
     println!("{}", apply(double, 7)); // ফাংশনও চলে
 
     let mut log = Vec::new();
-    call_twice(|| log.push("ক্লিক"));
+    call_twice(|| log.push("click"));
     println!("{:?}", log.len());
 
-    let s = String::from("একবারের উপহার");
+    let s = String::from("a one-time gift");
     println!("{}", run_once(move || s));
 
     let add5 = make_adder(5);
@@ -54,7 +54,7 @@ fn main() {
 
     println!("{} {}", make_op('+')(3, 4), make_op('*')(3, 4));
 
-    let b = Button { label: "ঠিক আছে", on_click: || String::from("চাপা হয়েছে!") };
+    let b = Button { label: "OK", on_click: || String::from("clicked!") };
     println!("[{}] → {}", b.label, (b.on_click)());
 
     // capture ছাড়া closure → fn pointer

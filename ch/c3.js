@@ -7,7 +7,7 @@ CH.push({
   {h2: 'নকশা বানানো আর ব্যবহার'},
   {code: 'structs1.rs', t: 'struct-এর পুরো পরিচয়'},
   {scene: {t: 'struct মেমরিতে আর ..update syntax-এর গোপন Move', w: 600, h: 260, code: `let u1 = User {
-    name: String::from("রিয়া"),
+    name: String::from("Riya"),
     age: 12,
     active: true,
 };

@@ -23,14 +23,14 @@ fn first_char_upper(s: &str) -> Option<char> {
 }
 
 fn main() {
-    let names = ["আনা", "বিনু", "চম্পা"];
-    match find_index(&names, "বিনু") {
-        Some(i) => println!("পাওয়া গেছে {} নম্বরে", i),
-        None => println!("নেই"),
+    let names = ["Ana", "Binu", "Champa"];
+    match find_index(&names, "Binu") {
+        Some(i) => println!("found at index {}", i),
+        None => println!("none"),
     }
 
     if let Some(e) = first_even(&[3, 7, 8, 10]) {
-        println!("প্রথম জোড়: {}", e);
+        println!("first even: {}", e);
     }
 
     let none = first_even(&[1, 3]);
@@ -39,7 +39,7 @@ fn main() {
     println!("{:?}", first_char_upper("rust"));
     println!("{:?}", first_char_upper(""));
     println!("{}", Some(3).is_some());
-    let r: Result<i32, &str> = None.ok_or("মান নেই");
+    let r: Result<i32, &str> = None.ok_or("no value");
     if let Err(e) = r {
         println!("Err: {}", e);
     }

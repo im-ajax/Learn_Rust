@@ -19,7 +19,7 @@ fn main() {
             // lock শুধু কাজ তোলার সময়টুকু ধরে রাখি
             let job = rx.lock().unwrap().recv();
             match job {
-                Ok(f) => out.send(format!("কর্মী {}: {}", id, f())).unwrap(),
+                Ok(f) => out.send(format!("worker {}: {}", id, f())).unwrap(),
                 Err(_) => break, // কিউ বন্ধ
             }
         }));
@@ -36,7 +36,7 @@ fn main() {
     }
     let mut results: Vec<String> = res_rx.iter().map(|s| s.split(": ").nth(1).unwrap().to_string()).collect();
     results.sort();
-    println!("{} কাজ শেষ: {:?}", results.len(), results);
+    println!("{} jobs done: {:?}", results.len(), results);
 
     // sync_channel: বাফার ২ — দ্রুত প্রেরক ধীর প্রাপকের জন্য অপেক্ষা করে
     let (tx, rx) = mpsc::sync_channel::<u32>(2);
@@ -44,7 +44,7 @@ fn main() {
         for i in 1..=5 {
             tx.send(i).unwrap(); // বাফার ভর্তি হলে এখানে আটকায়
         }
-        "প্রেরক শেষ"
+        "sender done"
     });
     for v in rx {
         thread::sleep(Duration::from_millis(5)); // ধীর প্রাপক
